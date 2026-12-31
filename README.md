@@ -7,7 +7,7 @@
   <img src="assets/hero/hero.svg" width="100%" alt="Public and private funders consult AI about local priorities. They weigh innovation investment against worker assistance. A model update reduced average prediction error in 41 of 64 societies. In 24 of those 41 simulations, innovation accelerated, both groups faced heavier transition burdens and the gap widened. Can funders keep the faster pace while protecting both groups?">
 </picture>
 
-[**Open in Google Colab**](https://colab.research.google.com/github/EthosGPT/TAIG2026-replication/blob/main/tutorial/EthosGPT-Plot-by-Plot.ipynb) · [**Offline simulator**](https://raw.githubusercontent.com/EthosGPT/TAIG2026-replication/main/EthosGPT-Lab.html) · [**Five figures**](figures/README.md) · [**Reproduce the study**](REPRODUCIBILITY.md) · [**Data access**](DATA_LICENSE.md) · [**MIT code**](LICENSE)
+[**3D experiment**](#try-a-funding-decision) · [**Open in Google Colab**](https://colab.research.google.com/github/EthosGPT/TAIG2026-replication/blob/main/tutorial/EthosGPT-Plot-by-Plot.ipynb) · [**Offline simulator**](https://raw.githubusercontent.com/EthosGPT/TAIG2026-replication/main/EthosGPT-Lab.html) · [**Five figures**](figures/README.md) · [**Reproduce the study**](REPRODUCIBILITY.md) · [**Data access**](DATA_LICENSE.md) · [**MIT code**](LICENSE)
 
 **When a new machine displaces workers, how much should society invest in the next invention and how much in retraining?** A public agency, private investor or partnership may ask an AI adviser what local communities value. A model update can change the advice even if residents’ views stay the same.
 
@@ -19,6 +19,12 @@
 [How to cite](CITATION.cff) · [Research and asset credits](THIRD_PARTY.md) · [Mobile illustration](assets/hero/hero-mobile.svg)
 
 ## Try a funding decision
+
+**In 3D** · Choose **Play story** in the English or Chinese [interactive experiment](space/README.md). Why might a better estimate of local values leave more workers without support? Rotate the campus and follow one fictional community from two advisers’ estimates to research hiring, joint projects and retraining. Pause the paths of the two groups. Try to preserve the updated growth rate while limiting each group’s long-run burden. Then change how you measure cooperation.
+
+[![The EthosGPT experiment in Harbor. The three districts represent research hiring, joint research and worker assistance. Long-run outcomes compare technology growth and both groups of workers in transition.](assets/hero/space-preview.jpg)](space/README.md)
+
+[Run the 3D experiment locally](REPRODUCIBILITY.md#run-the-3d-experiment) · [Space deployment status](https://github.com/EthosGPT/TAIG2026-replication/actions/workflows/space.yml)
 
 **In a browser** · Download [EthosGPT-Lab.html](EthosGPT-Lab.html) with **Download raw file** and open it locally. Select English or 中文. Start in Harbor, a fictional community. Compare the old and new advisers, then try **Fit** and **Gain**. Does the plan that best reflects the funder’s priorities also give the best outcomes for workers? The simulator makes no network requests.
 

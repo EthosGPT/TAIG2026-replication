@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081829">
+<meta name="description" content="Explore how AI advice can shift innovation investment and worker assistance in a fictional community. A bilingual experiment with the EthosGPT research framework.">
+<title>EthosGPT · The innovation trade-off</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script>
+<script defer src="scene.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="orbit" viewBox="0 0 44 44"><circle cx="22" cy="22" r="16.3"/><ellipse cx="22" cy="22" rx="7.7" ry="16.3"/><path d="M6 22h32M9 13Q22 19 35 13M9 31Q22 25 35 31"/><ellipse cx="22" cy="22" rx="23" ry="6" transform="rotate(-30 22 22)"/><circle fill="currentColor" cx="40" cy="9" r="2.1"/></symbol>
+ <symbol id="ext" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+ <symbol id="book" viewBox="0 0 24 24"><path d="M12 6q-5-3-10-1v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+ <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+ <symbol id="resetIcon" viewBox="0 0 24 24"><path d="M3.5 10a8.5 8.5 0 1 1 1 7M3 4v7h7"/></symbol>
+ <symbol id="spin" viewBox="0 0 24 24"><path d="M7 7C-3 9 1 17 12 17s15-8 5-10M8 13l4 4-4 4M12 4v7"/></symbol>
+ <symbol id="playIcon" viewBox="0 0 24 24"><path d="M6 4v16L20 12z" fill="currentColor"/></symbol>
+ <symbol id="stopIcon" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+ <symbol id="chart" viewBox="0 0 24 24"><path d="M3 17l6-7 4 4 8-9M14 5h7v7M3 21h18"/></symbol>
+ <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.5"/><path d="M16 20v-2a7 6 0 0 0-14 0v2M16 4q6 3 0 7M18 13q4 1 4 7"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+ <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v6h18v-6"/></symbol>
+ <symbol id="code" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></symbol>
+ <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M3 12h18"/></symbol>
+ <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3 6v4q0 8 9 12 9-4 9-12V6ZM8 11l3 3 5-5"/></symbol>
+ <symbol id="lamp" viewBox="0 0 24 24"><path d="M9 18h6m-6 3h6M9 15a7 7 0 1 1 6 0M12 15V9m-2 0 2 2 2-2"/></symbol>
+</svg>
+<header><div class="shell nav">
+ <div class="brand"><svg><use href="#orbit"/></svg>EthosGPT</div>
+ <nav>
+ <button class="sub" id="guide"><svg><use href="#book"/></svg><span data-t="How it works|使用指南"></span></button>
+ <a class="sub" target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2504.09861"><span data-t="Paper|论文"></span><svg><use href="#ext"/></svg></a>
+ <a class="sub" target="_blank" rel="noopener noreferrer" href="https://github.com/EthosGPT/TAIG2026-replication">GitHub<svg><use href="#ext"/></svg></a>
+ <button class="language" id="lang"><svg><use href="#globe"/></svg><span data-t="中文|English"></span></button>
+ </nav>
+</div></header>
+<main class="shell">
+ <section class="intro">
+  <h1 data-t="Whose values guide <em>technological change?</em>|谁的价值观在引导<em>技术变革？</em>"></h1>
+  <p data-t="When AI advice changes, can a community keep innovating without leaving more workers in transition?|当 AI 的建议改变，社区能否保持创新速度，同时避免更多劳动者陷入转型困境？"></p>
+ </section>
+ <section class="lab" aria-label="EthosGPT">
+  <div class="control">
+   <div class="horizontal top"><h2 data-t="Allocate the fund|分配资金"></h2><button id="reset" class="soft"><svg><use href="#resetIcon"/></svg><span data-t="Reset|重置"></span></button></div>
+   <div class="block">
+    <div class="horizontal"><span data-t="Choose a starting point|选择起点"></span><span id="mode"></span></div>
+    <div class="seg" role="group" aria-label="Plans">
+     <button data-plan="survey" data-t="Survey|调查"></button>
+     <button data-plan="old" data-t="Earlier AI|旧版 AI"></button>
+     <button data-plan="new" data-t="Updated AI|新版 AI"></button>
+    </div>
+   </div>
+   <div class="sliderbox">
+    <label for="innov" class="horizontal"><span data-t="Innovation investment|创新投资"></span><strong id="inv"></strong></label>
+    <input type="range" id="innov" min="0" max="100" step=".1">
+    <div class="horizontal muted"><span data-t="Worker assistance|转型援助"></span><span id="assist"></span></div>
+   </div>
+   <div class="sliderbox">
+    <label for="split" class="horizontal"><span data-t="Hiring share of innovation funds|创新资金中用于招聘补贴的比例"></span><strong id="hire"></strong></label>
+    <input type="range" id="split" min="0" max="100" step=".1">
+    <div class="horizontal muted"><span data-t="Joint research share|联合研究占比"></span><span id="joint"></span></div>
+   </div>
+   <div class="options">
+    <button data-plan="fit"><svg><use href="#shield"/></svg><span data-t="Fit protections|约束方案 Fit"></span></button>
+    <button data-plan="gain"><svg><use href="#chart"/></svg><span data-t="Try Gain|试试 Gain"></span></button>
+   </div>
+   <p class="hint" id="planNote"></p>
+  </div>
+  <section class="stage">
+   <div class="mapbar">
+    <div class="choose"><svg><use href="#pin"/></svg><select id="site" aria-label="Community"></select><svg><use href="#down"/></svg></div>
+    <div class="fiction"><i></i><span data-t="Fictional community · fund shares|虚构社区 · 总资金占比"></span></div>
+   </div>
+   <div class="world">
+    <canvas id="city" tabindex="0" aria-label="3D community"></canvas>
+    <div class="flag mint" id="label0"><i></i><span data-t="R&amp;D hiring|研发招聘"></span><b></b></div>
+    <div class="flag blue" id="label1"><i></i><span data-t="Joint research|联合研究"></span><b></b></div>
+    <div class="flag gold" id="label2"><i></i><span data-t="Worker assistance|转型援助"></span><b></b></div>
+   </div>
+   <div class="stagefoot"><button id="playStory" aria-expanded="false" aria-controls="story"><svg><use href="#playIcon"/></svg><span data-t="Play story|播放演示"></span></button>
+    <div class="rotate"><svg><use href="#spin"/></svg><span data-t="Drag to rotate|拖动旋转"></span></div>
+    <div><button class="square" id="home"><svg><use href="#resetIcon"/></svg></button><button class="square" id="motion"><svg><use id="motionIcon" href="#stopIcon"/></svg></button></div>
+   </div>
+  </section>
+ </section>
+ <section class="story" id="story" hidden>
+  <div>
+   <h3 id="sceneTitle" aria-live="polite"></h3>
+   <p id="sceneText"></p>
+  </div>
+  <div>
+   <small id="replayLabel"></small><div id="replay"></div>
+   <div id="workers"><span id="when"></span><b class="gold" id="highAt"></b><b class="blue" id="lowAt"></b></div>
+   <div id="budget" aria-hidden="true"></div>
+   <input type="range" id="scrub" min="0" max="1000" value="0" step="1">
+   <div class="horizontal transport">
+    <button id="previous" data-t="Back|上一步"></button>
+    <button id="follow"></button>
+    <button id="next"></button>
+    <select id="pace"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+    <button id="dismiss">×</button>
+   </div>
+  </div>
+ </section>
+ <section class="metrics" aria-live="polite">
+   <div class="strip"><h2 data-t="Long-run outcomes|长期结果"></h2><small data-t="Changes vs. earlier AI in percentage points (pp)|变化以旧版 AI 为基准，单位为百分点"></small></div>
+   <div id="outcomes"></div>
+ </section>
+ <section class="brief"><svg><use href="#lamp"/></svg><p id="insight"></p></section>
+ <section class="evidence">
+  <div class="strip"><h2 data-t="Trace the decision|追踪决策过程"></h2>
+   <button id="export" class="soft"><svg><use href="#save"/></svg><span data-t="Export plans|导出方案"></span></button>
+  </div>
+  <div class="tabs" role="group" aria-label="Experiment">
+   <button data-tab="0" data-t="Cultural values|文化价值观"></button>
+   <button data-tab="1" data-t="Worker transitions|劳动者转型"></button>
+   <button data-tab="2" data-t="Growth frontier|增长前沿"></button>
+  </div>
+  <div class="experiments">
+   <div class="chartspace">
+    <h3 id="vizTitle"></h3><p id="vizNote"></p>
+    <div id="legend"></div><div id="plot"></div>
+   </div>
+   <aside>
+    <h3 id="explainTitle"></h3><p id="explain"></p>
+    <div id="weightBox">
+     <label class="horizontal" for="weight"><span data-t="Weight on immigration attitudes|移民态度的权重"></span><b id="qpc"></b></label>
+     <input type="range" min="0" max="100" step="1" value="50" id="weight">
+     <div class="horizontal muted"><span data-t="Trust only|仅信任"></span><span data-t="Immigration only|仅移民态度"></span></div>
+    </div>
+    <div id="facets"></div>
+   </aside>
+  </div>
+ </section>
+ <section class="compare">
+  <div class="strip"><h2 data-t="Compare plans|对比方案"></h2><span class="small" data-t="Select a row to replay a plan|点选方案以重新演示"></span></div>
+  <div id="tableBox"></div>
+  <p class="small" data-t="All scenarios are fictional. Each budget divides one shared fund. Totals may differ from 100% by rounding.|所有示例均为虚构。每种方案分配同一笔资金。由于四舍五入，合计可能略有偏差。"></p>
+ </section>
+ <details id="methods"><summary data-t="How the model works|模型原理"></summary><div id="methodBody"></div></details>
+ <footer>
+  <p><b>EthosGPT</b> · Luyao Zhang · Duke Kunshan University</p>
+  <p><a href="https://github.com/EthosGPT/TAIG2026-replication/blob/main/MODEL.md" target="_blank" rel="noopener noreferrer" data-t="Economic model|经济模型"></a> &nbsp; · &nbsp; <a href="https://github.com/EthosGPT/TAIG2026-replication/blob/main/DATA_LICENSE.md" target="_blank" rel="noopener noreferrer" data-t="Data access|数据获取"></a> &nbsp; · &nbsp; <a href="https://huggingface.co/spaces/zlysunshine/EthosGPT" target="_blank" rel="noopener noreferrer">Hugging Face <svg class="out"><use href="#ext"/></svg></a></p>
+ </footer>
+</main>
+<dialog id="help"><button class="square" id="close" aria-label="Close">×</button><h2 data-t="Try the Harbor experiment|体验港湾实验"></h2>
+ <ol id="walk"></ol><button id="begin" data-t="Start with Harbor|从港湾开始"></button>
+</dialog>
+<noscript>Please enable JavaScript for the simulator.</noscript>
+</body></html>

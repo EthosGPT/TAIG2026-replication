@@ -15,6 +15,30 @@ make verify
 
 This command checks file integrity and the public data boundary, exercises a fictional survey and forecasts, simulates three sources of advice and two alternative plans, and runs the regression tests. On systems without Make, run `python -B validate/release.py`, `python -B demo.py`, `python -B adapter/synthetic_test.py` and `python -B -m unittest discover -s tests -v`. The standalone HTML runs without Python.
 
+## Run the 3D experiment
+
+Open [space/index.html](space/index.html) from a local checkout, keeping the files in [space/](space/README.md) together. You can also serve the application locally and visit [localhost](http://127.0.0.1:7860).
+
+```sh
+python -m http.server 7860 --bind 127.0.0.1 --directory space
+```
+
+Select Harbor and play the four chapters. Hold residents’ survey scores fixed and change the adviser. The display compares average absolute differences across six synthetic scores. The empirical paper compares full response distributions. Fit protects long-run outcomes within the model. Scrubbing a transition path can reveal temporary increases. Changing the immigration weight changes the cooperation rule while preserving all six scores. An unavailable Fit indicates an uncertified solution.
+
+With the Python requirements above and Node.js 22 or later, compare the [browser calculations](space/engine.js) with the [Python model](src/mechanism.py). Run the extra deployment checks locally without credentials. The optional browser test uses Playwright and Chromium.
+
+```sh
+python -B tests/check_engine.py space/engine.js
+python -m pip install PyYAML==6.0.3
+python -B scripts/deploy_space.py
+python -B scripts/test_deploy_space.py
+python -m pip install playwright
+python -m playwright install chromium
+python -B tests/check_space_ui.py
+```
+
+The [publication workflow](.github/workflows/space.yml) runs when relevant files change on the main branch or a maintainer selects **Run workflow**. It checks the public file manifest, the computations and the seven static files before using the repository secret `HF_TOKEN` scoped to [zlysunshine/EthosGPT](https://huggingface.co/spaces/zlysunshine/EthosGPT). A skipped deploy job means the workflow did not publish an update. Only the static application is sent. The workflow checks the destination, reads back the file hashes and tests the served assets when the Space is public.
+
 ## Reconstruct the study
 
 1. Read the [source terms and file list](DATA_LICENSE.md). Keep the original authorized files outside the checkout. Place the WVS Wave 7 v6.0.0 CSV ZIP at `../private/WVS7.zip` and the two archived prediction files in `../private/predictions/`.
