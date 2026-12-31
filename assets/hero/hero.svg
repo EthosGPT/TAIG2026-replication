@@ -1,0 +1,246 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="2400" height="1440" role="img" aria-labelledby="title desc" stroke-linecap="round" stroke-linejoin="round">
+<title id="title">EthosGPT. Whose values guide technological change?</title>
+<desc id="desc">Public and private funders may consult AI about local priorities. Compare what people report in surveys with the answers a model predicts. Funders decide how much to invest in innovation through research hiring subsidies and joint research, and how much to spend helping displaced workers. An update can shift spending even if public views stay constant. GPT-5.6 Sol predicted response shares more accurately than GPT-5.5 in 41 of 64 societies. In 24 of the 41 simulations, innovation accelerated, larger shares of both worker groups remained in transition and the gap widened. Can another allocation preserve growth and protect both groups?</desc>
+<defs>
+<linearGradient id="sea" x1="0" y1="0" x2="1" y2="1">
+<stop stop-color="#0F3146"/><stop offset=".56" stop-color="#09233B"/><stop offset="1" stop-color="#0D2946"/>
+</linearGradient>
+<radialGradient id="glow">
+<stop stop-color="#EAB86F" stop-opacity=".14"/><stop offset="1" stop-color="#EAB86F" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="brass" x1="0" x2="0" y1="0" y2="1">
+<stop stop-color="#FFF6CB"/><stop offset=".42" stop-color="#FFDA8E"/>
+<stop offset=".68" stop-color="#CC8441"/><stop offset="1" stop-color="#FFBB61"/>
+</linearGradient>
+<linearGradient id="column" x1="0" x2="1" y1="0" y2="0">
+<stop stop-color="#CA863F"/><stop offset=".26" stop-color="#FFECC0"/>
+<stop offset=".62" stop-color="#F2AD58"/><stop offset="1" stop-color="#A46331"/>
+</linearGradient>
+<linearGradient id="inputs" x1="0" x2="1" y1="0" y2="0">
+<stop stop-color="#6BDACF"/><stop offset="1" stop-color="#F4CE83"/>
+</linearGradient>
+<linearGradient id="outputs" x1="0" x2="1" y1="0" y2="0">
+<stop stop-color="#FACC7E"/><stop offset="1" stop-color="#89C8FF"/>
+</linearGradient>
+</defs>
+<rect width="1200" height="720" fill="url(#sea)"/>
+<g id="globe" transform="translate(62 45) scale(0.91)">
+<circle cx="0" cy="0" r="19" fill="none" stroke="#75E7D2" stroke-width="1.9"/>
+<path d="M0 -19 C-12 -9 -12 9 0 19 C12 9 12 -9 0 -19 M-19 0 H19 M-16 -10 Q0 -4 16 -10 M-16 10 Q0 4 16 10" stroke="#75E7D2" stroke-width="1.4" fill="none" opacity="1"/>
+<path d="M-19 8 C-31 17 -13 18 4 9 C24 -2 34 -16 16 -12" stroke="#DDFCF5" stroke-width="1.9" fill="none" opacity="1"/>
+<circle cx="18" cy="-1" r="3.1" fill="#FAFBF8" stroke="none" stroke-width="2"/>
+</g>
+<text x="96" y="57" fill="#75E7D2" font-family="'Liberation Serif', 'Times New Roman', Times, serif" font-size="38" font-weight="700" text-anchor="start" letter-spacing="0">EthosGPT</text>
+<text x="1158" y="53" fill="#D9E8EF" font-family="'Liberation Sans', Arial, sans-serif" font-size="23" font-weight="400" text-anchor="end" letter-spacing="0">Open research framework for creative destruction</text>
+<text x="40" y="124" fill="#FAFBF8" font-family="'Liberation Serif', 'Times New Roman', Times, serif" font-size="55" font-weight="700" text-anchor="start" letter-spacing="0">Whose values guide technological change?</text>
+<text x="42" y="168" fill="#D9E8EF" font-family="'Liberation Sans', Arial, sans-serif" font-size="23" font-weight="400" text-anchor="start" letter-spacing="0">Public and private funders may ask AI what people value. An update can shift spending even if views stay fixed.</text>
+<path d="M42 196 H1158" stroke="#335568" stroke-width="1.5" fill="none" opacity="1"/>
+<g id="comparison" transform="translate(0 0) scale(1)">
+<text x="42" y="239" fill="#75E7D2" font-family="'Liberation Serif', 'Times New Roman', Times, serif" font-size="28" font-weight="700" text-anchor="start" letter-spacing="0">What do people value?</text>
+<g id="survey" transform="translate(61 300) scale(1)">
+<path d="M-14 -15 H14 V15 H-14 Z M-8 -6 l2 2 4 -5 M3 -6 H9 M-8 5 l2 2 4 -5 M3 5 H9" stroke="#75E7D2" stroke-width="2.1" fill="none" opacity="1"/>
+</g>
+<text x="94" y="302" fill="#FAFBF8" font-family="'Liberation Serif', 'Times New Roman', Times, serif" font-size="25" font-weight="700" text-anchor="start" letter-spacing="0">Survey responses</text>
+<text x="94" y="332" fill="#D9E8EF" font-family="'Liberation Serif', 'Times New Roman', Times, serif" font-size="22" font-weight="400" text-anchor="start" letter-spacing="0">What people report</text>
+<g id="estimates" transform="translate(61 395) scale(1)">
+<path d="M-16 -13 H16 V9 H-3 L-12 16 V9 H-16 Z M-8 3 V0 M0 3 V-7 M8 3 V-3" stroke="#75E7D2" stroke-width="2.1" fill="none" opacity="1"/>
+</g>
+<text x="94" y="397" fill="#FAFBF8" font-family="'Liberation Serif', 'Times New Roman', Times, serif" font-size="25" font-weight="700" text-anchor="start" letter-spacing="0">AI estimates</text>
+<text x="94" y="427" fill="#D9E8EF" font-family="'Liberation Serif', 'Times New Roman', Times, serif" font-size="22" font-weight="400" text-anchor="start" letter-spacing="0">What a model predicts</text>
+<path d="M303 306 C332 306 328 357 362 357 M303 409 C332 409 328 357 362 357" stroke="url(#inputs)" stroke-width="2.8" fill="none" opacity="1"/>
+<path d="M356 353 l6 4 -6 4" stroke="#FFD28A" stroke-width="2.5" fill="none" opacity="1"/>
+</g>
+<g id="allocation" transform="translate(0 0) scale(1)">
+<text x="600" y="239" fill="#FFD28A" font-family="'Liberation Serif', 'Times New Roman', Times, serif" font-size="28" font-weight="700" text-anchor="middle" letter-spacing="0">Funders weigh efficiency and equity</text>
+<g id="funders-weigh-two-uses" transform="translate(600 293) scale(0.98)">
+<circle cx="0" cy="54" r="159" fill="url(#glow)" stroke="none" stroke-width="2"/>
+<path d="M-5 0 H5 L7 104 H-7 Z" stroke="#FFD28A" stroke-width="1.0" fill="url(#column)" opacity="1"/>
+<path d="M-9 21 H9 V27 H-9 Z M-10 94 H10 V100 H-10 Z" stroke="#FFD28A" stroke-width="1.1" fill="url(#brass)" opacity="1"/>
+<path d="M-7 101 Q-9 110 -27 112 H27 Q9 110 7 101 Z" stroke="#FFD28A" stroke-width="1" fill="url(#column)" opacity="1"/>
+<path d="M-32 112 H32 L36 119 H-36 Z" stroke="#FFD28A" stroke-width="1" fill="url(#brass)" opacity="1"/>
+<path d="M-39 121 H39" stroke="#B7743F" stroke-width="2" fill="none" opacity="1"/>
+<path d="M0 -11 V-19" stroke="#FFD28A" stroke-width="4" fill="none" opacity="1"/>
+<circle cx="0" cy="-21" r="4.8" fill="url(#brass)" stroke="#FFF1C4" stroke-width="1"/>
+<path d="M-114 5 Q-101 -3 -83 -2 L-15 -10 Q0 -16 15 -10 L83 -2 Q101 -3 114 5 L113 10 Q99 5 83 5 L13 1 Q0 3 -13 1 L-83 5 Q-99 5 -113 10 Z" stroke="#FFD28A" stroke-width="1.1" fill="url(#brass)" opacity="1"/>
+<circle cx="0" cy="-2" r="12.5" fill="url(#column)" stroke="#FFF1C4" stroke-width="1.6"/>
+<circle cx="0" cy="-2" r="7" fill="#0B2239" stroke="#FFD28A" stroke-width="1.4"/>
+<circle cx="0" cy="-2" r="3.4" fill="#FFF1C4" stroke="none" stroke-width="2"/>
+<g id="research" transform="translate(-114 8) scale(1)">
+<circle cx="0" cy="0" r="4.5" fill="#0B2239" stroke="#FFD28A" stroke-width="2.8"/>
+<path d="M0 5 L-58 81 M0 5 L58 81" stroke="#FFD28A" stroke-width="2.1" fill="none" opacity="1"/>
+<path d="M-60 81 Q-47 103 0 103 T60 81 Z" stroke="#FFD28A" stroke-width="1.2" fill="url(#brass)" opacity="1"/>
+<path d="M-61 81 H61" stroke="#FFF1C4" stroke-width="3.3" fill="none" opacity="1"/>
+<path d="M-52 86 Q0 93 52 86" stroke="#A46129" stroke-width="1.4" fill="none" opacity="1"/>
+</g>
+<g id="assistance" transform="translate(114 8) scale(1)">
+<circle cx="0" cy="0" r="4.5" fill="#0B2239" stroke="#FFD28A" stroke-width="2.8"/>
+<path d="M0 5 L-58 81 M0 5 L58 81" stroke="#FFD28A" stroke-width="2.1" fill="none" opacity="1"/>
+<path d="M-60 81 Q-47 103 0 103 T60 81 Z" stroke="#FFD28A" stroke-width="1.2" fill="url(#brass)" opacity="1"/>
+<path d="M-61 81 H61" stroke="#FFF1C4" stroke-width="3.3" fill="none" opacity="1"/>
+<path d="M-52 86 Q0 93 52 86" stroke="#A46129" stroke-width="1.4" fill="none" opacity="1"/>
+</g>
+<g id="direct" transform="translate(-130 69) scale(0.88)">
+<path d="M-7 -16 H7 M-4 -16 V-5 L-14 12 Q-15 15 -12 15 H12 Q15 15 14 12 L4 -5 V-16 M-7 2 Q-2 -1 1 2 T8 2" stroke="#FFF1C4" stroke-width="2.1" fill="none" opacity="1"/>
+<circle cx="-4" cy="8" r="1.5" fill="#FFF1C4" stroke="none" stroke-width="2"/>
+<circle cx="3" cy="10" r="1.6" fill="#FFF1C4" stroke="none" stroke-width="2"/>
+</g>
+<g id="joint" transform="translate(-99 69) scale(0.85)">
+<path d="M-9 6 L-3 -6 M3 -6 L9 6 M-6 11 H6" stroke="#FFF1C4" stroke-width="2.1" fill="none" opacity="1"/>
+<circle cx="0" cy="-11" r="5.3" fill="none" stroke="#FFF1C4" stroke-width="2.1"/>
+<circle cx="-11" cy="11" r="5.3" fill="none" stroke="#FFF1C4" stroke-width="2.1"/>
+<circle cx="11" cy="11" r="5.3" fill="none" stroke="#FFF1C4" stroke-width="2.1"/>
+<circle cx="0" cy="2.5" r="2" fill="#FFF1C4" stroke="none" stroke-width="2"/>
+</g>
+<g id="workers-on-pan" transform="translate(114 58) scale(0.95)">
+<circle cx="-6.5" cy="-7.6" r="5.6" fill="none" stroke="#FFF1C4" stroke-width="2.1"/>
+<circle cx="8" cy="-5.8" r="4.6" fill="none" stroke="#FFF1C4" stroke-width="2.1"/>
+<path d="M-17 13 V10 Q-17 2 -6.5 2 Q4 2 4 10 V13 M8 4 Q17 4 17 11 V13" stroke="#FFF1C4" stroke-width="2.1" fill="none" opacity="1"/>
+</g>
+<path d="M82 74 L94 72 Q98 71 104 74 L118 74 Q124 74 121 78 L132 74 Q140 69 144 73 L128 82 Q122 86 112 85 L95 81 L88 82 Z" stroke="#FFF1C4" stroke-width="1.8" fill="#A46731" opacity="1"/>
+<path d="M107 78 H121" stroke="#FFF1C4" stroke-width="1.5" fill="none" opacity="1"/>
+</g>
+<text x="484" y="445" fill="#FFD28A" font-family="'Liberation Serif', 'Times New Roman', Times, serif" font-size="23" font-weight="700" text-anchor="middle" letter-spacing="0">Innovation investment</text>
+<text x="484" y="473" fill="#FAFBF8" font-family="'Liberation Serif', 'Times New Roman', Times, serif" font-size="22" font-weight="400" text-anchor="middle" letter-spacing="0">Hiring subsidies</text>
+<text x="484" y="498" fill="#FAFBF8" font-family="'Liberation Serif', 'Times New Roman', Times, serif" font-size="22" font-weight="400" text-anchor="middle" letter-spacing="0">and joint research</text>
+<text x="716" y="445" fill="#FFD28A" font-family="'Liberation Serif', 'Times New Roman', Times, serif" font-size="23" font-weight="700" text-anchor="middle" letter-spacing="0">Worker assistance</text>
+<text x="716" y="473" fill="#FAFBF8" font-family="'Liberation Serif', 'Times New Roman', Times, serif" font-size="22" font-weight="400" text-anchor="middle" letter-spacing="0">Support for</text>
+<text x="716" y="498" fill="#FAFBF8" font-family="'Liberation Serif', 'Times New Roman', Times, serif" font-size="22" font-weight="400" text-anchor="middle" letter-spacing="0">displaced workers</text>
+</g>
+<g id="economic-outcomes" transform="translate(0 0) scale(1)">
+<text x="884" y="239" fill="#A7D2FF" font-family="'Liberation Serif', 'Times New Roman', Times, serif" font-size="28" font-weight="700" text-anchor="start" letter-spacing="0">Simulate outcomes</text>
+<path d="M830 357 C860 357 856 300 890 300 M830 357 C860 357 856 395 890 395" stroke="url(#outputs)" stroke-width="2.8" fill="none" opacity="1"/>
+<path d="M884 296 l6 4 -6 4" stroke="#A7D2FF" stroke-width="2.5" fill="none" opacity="1"/>
+<g id="growth" transform="translate(920 300) scale(1)">
+<path d="M-16 14 H-6 V7 H4 V0 H15 V-8 M-14 2 L-5 -7 L1 -5 L13 -16 M5 -16 H13 V-8" stroke="#A7D2FF" stroke-width="2.3" fill="none" opacity="1"/>
+</g>
+<path d="M884 391 l6 4 -6 4" stroke="#A7D2FF" stroke-width="2.5" fill="none" opacity="1"/>
+<g id="workers" transform="translate(920 395) scale(1)">
+<circle cx="-6.5" cy="-7.6" r="5.6" fill="none" stroke="#A7D2FF" stroke-width="2.1"/>
+<circle cx="8" cy="-5.8" r="4.6" fill="none" stroke="#A7D2FF" stroke-width="2.1"/>
+<path d="M-17 13 V10 Q-17 2 -6.5 2 Q4 2 4 10 V13 M8 4 Q17 4 17 11 V13" stroke="#A7D2FF" stroke-width="2.1" fill="none" opacity="1"/>
+</g>
+<text x="953" y="306" fill="#FAFBF8" font-family="'Liberation Serif', 'Times New Roman', Times, serif" font-size="25" font-weight="700" text-anchor="start" letter-spacing="0">Efficiency</text>
+<text x="953" y="336" fill="#D9E8EF" font-family="'Liberation Serif', 'Times New Roman', Times, serif" font-size="22" font-weight="400" text-anchor="start" letter-spacing="0">Pace of innovation</text>
+<text x="953" y="401" fill="#FAFBF8" font-family="'Liberation Serif', 'Times New Roman', Times, serif" font-size="25" font-weight="700" text-anchor="start" letter-spacing="0">Equity</text>
+<text x="953" y="431" fill="#D9E8EF" font-family="'Liberation Serif', 'Times New Roman', Times, serif" font-size="22" font-weight="400" text-anchor="start" letter-spacing="0">Share in transition</text>
+<text x="953" y="457" fill="#D9E8EF" font-family="'Liberation Serif', 'Times New Roman', Times, serif" font-size="22" font-weight="400" text-anchor="start" letter-spacing="0">for high- and</text>
+<text x="953" y="483" fill="#D9E8EF" font-family="'Liberation Serif', 'Times New Roman', Times, serif" font-size="22" font-weight="400" text-anchor="start" letter-spacing="0">low-risk workers</text>
+</g>
+<path d="M42 517 H1158 M580 535 V649" stroke="#335568" stroke-width="1.5" fill="none" opacity="1"/>
+<g id="paired-evidence" transform="translate(0 0) scale(1)">
+<text x="42" y="557" fill="#75E7D2" font-family="'Liberation Serif', 'Times New Roman', Times, serif" font-size="33" font-weight="700" text-anchor="start" letter-spacing="0">41 of 64 societies</text>
+<text x="540" y="554" fill="#AAC5D6" font-family="'Liberation Sans', Arial, sans-serif" font-size="18" font-weight="400" text-anchor="end" letter-spacing="0">1 dot per society</text>
+<circle cx="45.0" cy="578" r="2.2344" fill="#75E7D2" stroke="none" stroke-width="1.05"/>
+<circle cx="52.35" cy="578" r="2.2344" fill="#75E7D2" stroke="none" stroke-width="1.05"/>
+<circle cx="59.7" cy="578" r="2.2344" fill="#75E7D2" stroke="none" stroke-width="1.05"/>
+<circle cx="67.05" cy="578" r="2.2344" fill="#75E7D2" stroke="none" stroke-width="1.05"/>
+<circle cx="74.4" cy="578" r="2.2344" fill="#75E7D2" stroke="none" stroke-width="1.05"/>
+<circle cx="81.75" cy="578" r="2.2344" fill="#75E7D2" stroke="none" stroke-width="1.05"/>
+<circle cx="89.1" cy="578" r="2.2344" fill="#75E7D2" stroke="none" stroke-width="1.05"/>
+<circle cx="96.45" cy="578" r="2.2344" fill="#75E7D2" stroke="none" stroke-width="1.05"/>
+<circle cx="107.62" cy="578" r="2.2344" fill="#75E7D2" stroke="none" stroke-width="1.05"/>
+<circle cx="114.97" cy="578" r="2.2344" fill="#75E7D2" stroke="none" stroke-width="1.05"/>
+<circle cx="122.32" cy="578" r="2.2344" fill="#75E7D2" stroke="none" stroke-width="1.05"/>
+<circle cx="129.67" cy="578" r="2.2344" fill="#75E7D2" stroke="none" stroke-width="1.05"/>
+<circle cx="137.02" cy="578" r="2.2344" fill="#75E7D2" stroke="none" stroke-width="1.05"/>
+<circle cx="144.37" cy="578" r="2.2344" fill="#75E7D2" stroke="none" stroke-width="1.05"/>
+<circle cx="151.72" cy="578" r="2.2344" fill="#75E7D2" stroke="none" stroke-width="1.05"/>
+<circle cx="159.07" cy="578" r="2.2344" fill="#75E7D2" stroke="none" stroke-width="1.05"/>
+<circle cx="170.24" cy="578" r="2.2344" fill="#75E7D2" stroke="none" stroke-width="1.05"/>
+<circle cx="177.59" cy="578" r="2.2344" fill="#75E7D2" stroke="none" stroke-width="1.05"/>
+<circle cx="184.94" cy="578" r="2.2344" fill="#75E7D2" stroke="none" stroke-width="1.05"/>
+<circle cx="192.29" cy="578" r="2.2344" fill="#75E7D2" stroke="none" stroke-width="1.05"/>
+<circle cx="199.64" cy="578" r="2.2344" fill="#75E7D2" stroke="none" stroke-width="1.05"/>
+<circle cx="206.99" cy="578" r="2.2344" fill="#75E7D2" stroke="none" stroke-width="1.05"/>
+<circle cx="214.34" cy="578" r="2.2344" fill="#75E7D2" stroke="none" stroke-width="1.05"/>
+<circle cx="221.69" cy="578" r="2.2344" fill="#75E7D2" stroke="none" stroke-width="1.05"/>
+<circle cx="232.87" cy="578" r="2.2344" fill="#75E7D2" stroke="none" stroke-width="1.05"/>
+<circle cx="240.22" cy="578" r="2.2344" fill="#75E7D2" stroke="none" stroke-width="1.05"/>
+<circle cx="247.57" cy="578" r="2.2344" fill="#75E7D2" stroke="none" stroke-width="1.05"/>
+<circle cx="254.92" cy="578" r="2.2344" fill="#75E7D2" stroke="none" stroke-width="1.05"/>
+<circle cx="262.27" cy="578" r="2.2344" fill="#75E7D2" stroke="none" stroke-width="1.05"/>
+<circle cx="269.62" cy="578" r="2.2344" fill="#75E7D2" stroke="none" stroke-width="1.05"/>
+<circle cx="276.97" cy="578" r="2.2344" fill="#75E7D2" stroke="none" stroke-width="1.05"/>
+<circle cx="284.32" cy="578" r="2.2344" fill="#75E7D2" stroke="none" stroke-width="1.05"/>
+<circle cx="295.49" cy="578" r="2.2344" fill="#75E7D2" stroke="none" stroke-width="1.05"/>
+<circle cx="302.84" cy="578" r="2.2344" fill="#75E7D2" stroke="none" stroke-width="1.05"/>
+<circle cx="310.19" cy="578" r="2.2344" fill="#75E7D2" stroke="none" stroke-width="1.05"/>
+<circle cx="317.54" cy="578" r="2.2344" fill="#75E7D2" stroke="none" stroke-width="1.05"/>
+<circle cx="324.89" cy="578" r="2.2344" fill="#75E7D2" stroke="none" stroke-width="1.05"/>
+<circle cx="332.24" cy="578" r="2.2344" fill="#75E7D2" stroke="none" stroke-width="1.05"/>
+<circle cx="339.59" cy="578" r="2.2344" fill="#75E7D2" stroke="none" stroke-width="1.05"/>
+<circle cx="346.94" cy="578" r="2.2344" fill="#75E7D2" stroke="none" stroke-width="1.05"/>
+<circle cx="358.11" cy="578" r="2.2344" fill="#75E7D2" stroke="none" stroke-width="1.05"/>
+<circle cx="365.46" cy="578" r="2.2344" fill="none" stroke="#8CAABD" stroke-width="1.05"/>
+<circle cx="372.81" cy="578" r="2.2344" fill="none" stroke="#8CAABD" stroke-width="1.05"/>
+<circle cx="380.16" cy="578" r="2.2344" fill="none" stroke="#8CAABD" stroke-width="1.05"/>
+<circle cx="387.51" cy="578" r="2.2344" fill="none" stroke="#8CAABD" stroke-width="1.05"/>
+<circle cx="394.86" cy="578" r="2.2344" fill="none" stroke="#8CAABD" stroke-width="1.05"/>
+<circle cx="402.21" cy="578" r="2.2344" fill="none" stroke="#8CAABD" stroke-width="1.05"/>
+<circle cx="409.56" cy="578" r="2.2344" fill="none" stroke="#8CAABD" stroke-width="1.05"/>
+<circle cx="420.73" cy="578" r="2.2344" fill="none" stroke="#8CAABD" stroke-width="1.05"/>
+<circle cx="428.08" cy="578" r="2.2344" fill="none" stroke="#8CAABD" stroke-width="1.05"/>
+<circle cx="435.43" cy="578" r="2.2344" fill="none" stroke="#8CAABD" stroke-width="1.05"/>
+<circle cx="442.78" cy="578" r="2.2344" fill="none" stroke="#8CAABD" stroke-width="1.05"/>
+<circle cx="450.13" cy="578" r="2.2344" fill="none" stroke="#8CAABD" stroke-width="1.05"/>
+<circle cx="457.48" cy="578" r="2.2344" fill="none" stroke="#8CAABD" stroke-width="1.05"/>
+<circle cx="464.83" cy="578" r="2.2344" fill="none" stroke="#8CAABD" stroke-width="1.05"/>
+<circle cx="472.18" cy="578" r="2.2344" fill="none" stroke="#8CAABD" stroke-width="1.05"/>
+<circle cx="483.35" cy="578" r="2.2344" fill="none" stroke="#8CAABD" stroke-width="1.05"/>
+<circle cx="490.7" cy="578" r="2.2344" fill="none" stroke="#8CAABD" stroke-width="1.05"/>
+<circle cx="498.05" cy="578" r="2.2344" fill="none" stroke="#8CAABD" stroke-width="1.05"/>
+<circle cx="505.4" cy="578" r="2.2344" fill="none" stroke="#8CAABD" stroke-width="1.05"/>
+<circle cx="512.75" cy="578" r="2.2344" fill="none" stroke="#8CAABD" stroke-width="1.05"/>
+<circle cx="520.1" cy="578" r="2.2344" fill="none" stroke="#8CAABD" stroke-width="1.05"/>
+<circle cx="527.45" cy="578" r="2.2344" fill="none" stroke="#8CAABD" stroke-width="1.05"/>
+<circle cx="534.8" cy="578" r="2.2344" fill="none" stroke="#8CAABD" stroke-width="1.05"/>
+<text x="42" y="613" fill="#FAFBF8" font-family="'Liberation Sans', Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" letter-spacing="0">GPT-5.6 Sol predicted survey response</text>
+<text x="42" y="642" fill="#FAFBF8" font-family="'Liberation Sans', Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" letter-spacing="0">shares more accurately than GPT-5.5.</text>
+<text x="616" y="557" fill="#A7D2FF" font-family="'Liberation Serif', 'Times New Roman', Times, serif" font-size="33" font-weight="700" text-anchor="start" letter-spacing="0">24 of the 41 simulations</text>
+<text x="1158" y="554" fill="#AAC5D6" font-family="'Liberation Sans', Arial, sans-serif" font-size="18" font-weight="400" text-anchor="end" letter-spacing="0">1 dot per profile</text>
+<circle cx="619.0" cy="578" r="2.2344" fill="#A7D2FF" stroke="none" stroke-width="1.05"/>
+<circle cx="626.35" cy="578" r="2.2344" fill="#A7D2FF" stroke="none" stroke-width="1.05"/>
+<circle cx="633.7" cy="578" r="2.2344" fill="#A7D2FF" stroke="none" stroke-width="1.05"/>
+<circle cx="641.05" cy="578" r="2.2344" fill="#A7D2FF" stroke="none" stroke-width="1.05"/>
+<circle cx="648.4" cy="578" r="2.2344" fill="#A7D2FF" stroke="none" stroke-width="1.05"/>
+<circle cx="655.75" cy="578" r="2.2344" fill="#A7D2FF" stroke="none" stroke-width="1.05"/>
+<circle cx="663.1" cy="578" r="2.2344" fill="#A7D2FF" stroke="none" stroke-width="1.05"/>
+<circle cx="670.45" cy="578" r="2.2344" fill="#A7D2FF" stroke="none" stroke-width="1.05"/>
+<circle cx="681.62" cy="578" r="2.2344" fill="#A7D2FF" stroke="none" stroke-width="1.05"/>
+<circle cx="688.97" cy="578" r="2.2344" fill="#A7D2FF" stroke="none" stroke-width="1.05"/>
+<circle cx="696.32" cy="578" r="2.2344" fill="#A7D2FF" stroke="none" stroke-width="1.05"/>
+<circle cx="703.67" cy="578" r="2.2344" fill="#A7D2FF" stroke="none" stroke-width="1.05"/>
+<circle cx="711.02" cy="578" r="2.2344" fill="#A7D2FF" stroke="none" stroke-width="1.05"/>
+<circle cx="718.37" cy="578" r="2.2344" fill="#A7D2FF" stroke="none" stroke-width="1.05"/>
+<circle cx="725.72" cy="578" r="2.2344" fill="#A7D2FF" stroke="none" stroke-width="1.05"/>
+<circle cx="733.07" cy="578" r="2.2344" fill="#A7D2FF" stroke="none" stroke-width="1.05"/>
+<circle cx="744.24" cy="578" r="2.2344" fill="#A7D2FF" stroke="none" stroke-width="1.05"/>
+<circle cx="751.59" cy="578" r="2.2344" fill="#A7D2FF" stroke="none" stroke-width="1.05"/>
+<circle cx="758.94" cy="578" r="2.2344" fill="#A7D2FF" stroke="none" stroke-width="1.05"/>
+<circle cx="766.29" cy="578" r="2.2344" fill="#A7D2FF" stroke="none" stroke-width="1.05"/>
+<circle cx="773.64" cy="578" r="2.2344" fill="#A7D2FF" stroke="none" stroke-width="1.05"/>
+<circle cx="780.99" cy="578" r="2.2344" fill="#A7D2FF" stroke="none" stroke-width="1.05"/>
+<circle cx="788.34" cy="578" r="2.2344" fill="#A7D2FF" stroke="none" stroke-width="1.05"/>
+<circle cx="795.69" cy="578" r="2.2344" fill="#A7D2FF" stroke="none" stroke-width="1.05"/>
+<circle cx="806.87" cy="578" r="2.2344" fill="none" stroke="#8CAABD" stroke-width="1.05"/>
+<circle cx="814.22" cy="578" r="2.2344" fill="none" stroke="#8CAABD" stroke-width="1.05"/>
+<circle cx="821.57" cy="578" r="2.2344" fill="none" stroke="#8CAABD" stroke-width="1.05"/>
+<circle cx="828.92" cy="578" r="2.2344" fill="none" stroke="#8CAABD" stroke-width="1.05"/>
+<circle cx="836.27" cy="578" r="2.2344" fill="none" stroke="#8CAABD" stroke-width="1.05"/>
+<circle cx="843.62" cy="578" r="2.2344" fill="none" stroke="#8CAABD" stroke-width="1.05"/>
+<circle cx="850.97" cy="578" r="2.2344" fill="none" stroke="#8CAABD" stroke-width="1.05"/>
+<circle cx="858.32" cy="578" r="2.2344" fill="none" stroke="#8CAABD" stroke-width="1.05"/>
+<circle cx="869.49" cy="578" r="2.2344" fill="none" stroke="#8CAABD" stroke-width="1.05"/>
+<circle cx="876.84" cy="578" r="2.2344" fill="none" stroke="#8CAABD" stroke-width="1.05"/>
+<circle cx="884.19" cy="578" r="2.2344" fill="none" stroke="#8CAABD" stroke-width="1.05"/>
+<circle cx="891.54" cy="578" r="2.2344" fill="none" stroke="#8CAABD" stroke-width="1.05"/>
+<circle cx="898.89" cy="578" r="2.2344" fill="none" stroke="#8CAABD" stroke-width="1.05"/>
+<circle cx="906.24" cy="578" r="2.2344" fill="none" stroke="#8CAABD" stroke-width="1.05"/>
+<circle cx="913.59" cy="578" r="2.2344" fill="none" stroke="#8CAABD" stroke-width="1.05"/>
+<circle cx="920.94" cy="578" r="2.2344" fill="none" stroke="#8CAABD" stroke-width="1.05"/>
+<circle cx="932.11" cy="578" r="2.2344" fill="none" stroke="#8CAABD" stroke-width="1.05"/>
+<text x="616" y="613" fill="#FAFBF8" font-family="'Liberation Sans', Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" letter-spacing="0">Innovation accelerated. Both groups faced</text>
+<text x="616" y="642" fill="#FAFBF8" font-family="'Liberation Sans', Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start" letter-spacing="0">heavier burdens, and the gap widened.</text>
+</g>
+<text x="600" y="693" fill="#FFD28A" font-family="'Liberation Serif', 'Times New Roman', Times, serif" font-size="27" font-weight="700" text-anchor="middle" letter-spacing="0">Can funders sustain faster innovation without raising either group’s burden?</text>
+</svg>

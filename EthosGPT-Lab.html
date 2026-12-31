@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'none'">
+<title>EthosGPT · Cultural Representation and Growth</title>
+<style>
+:root{--navy:#12344B;--muted:#465F70;--blue:#235887;--teal:#007C78;--warm:#B34D20;--pale:#ECF7F5;--sand:#FCF3EB;--cool:#EFF5F9;--line:#D3E0E5;--serif:Georgia,'Liberation Serif','Noto Serif CJK SC',serif}
+*{box-sizing:border-box}
+body{margin:0;background:white;color:var(--navy);font:16px/1.47 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'Noto Sans CJK SC',sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1310px;margin:auto;padding:0 clamp(16px,4vw,62px) 36px}
+h1,h2,h3,p,ul{margin:0}
+h1,h2{font-family:var(--serif);font-weight:700}
+h1{font-size:clamp(34px,3.7vw,55px);line-height:1.05;letter-spacing:-.034em;max-width:100%;text-wrap:balance}
+h2{font-size:clamp(24px,2vw,30px);line-height:1.15;letter-spacing:-.02em;margin:4px 0 11px}
+p{margin:7px 0}
+.zh h1,.zh h2{letter-spacing:0;line-height:1.32}
+nav,.toolbar,.barline,.item,.headrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+nav{border-bottom:1px solid var(--line);padding:16px 0}
+.logo{font:700 24px/1 var(--serif)}
+.lab{font-size:13px;color:var(--muted);letter-spacing:.1em;margin-left:10px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:#fff;border:1px solid #ADC2CA;border-radius:6px;padding:8px 13px;font-size:14px;font-weight:600;line-height:1.33}
+button[aria-pressed=true]{color:white;background:var(--navy);border-color:var(--navy)}
+button:hover:not([aria-pressed=true]){border-color:var(--teal);background:var(--pale)}
+:focus-visible{outline:3px solid #C26517;outline-offset:3px}
+.buttons{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+header{padding:28px 0 15px}
+.small,.micro{color:var(--muted);font-size:14px;line-height:1.45}
+.micro{font-size:13px}
+.eyebrow{font-size:12px;font-weight:700;color:#006F6B;letter-spacing:.115em;text-transform:uppercase}
+.intro{font-size:clamp(16px,1.35vw,19px);color:var(--muted);margin:12px 0 0;max-width:1000px}
+.toolbar{padding:12px 0 18px;flex-wrap:wrap}
+.ribbon{background:var(--pale);border-left:4px solid var(--teal);padding:13px 18px;font-size:16px;line-height:1.5}
+.ribbon b{color:#006B65}
+.grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(30px,4vw,65px);margin-top:24px}
+.column{min-width:0}
+section{border-top:2px solid var(--navy);padding:16px 0 20px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.3;margin:12px 0}
+th,td{padding:8px 6px;text-align:right;vertical-align:middle;border-bottom:1px solid var(--line)}
+thead th{font-size:13px;color:var(--muted);font-weight:600}
+tbody th{font-weight:500}
+th:first-child{text-align:left;padding-left:0}
+th:last-child,td:last-child{padding-right:2px}
+thead th:last-child{color:var(--teal)}
+tbody td:last-child{font-weight:700}
+tbody td:nth-child(2){color:var(--muted)}
+.q{display:inline-block;width:51px;color:var(--blue);font-size:13px;font-weight:700}
+.score{display:inline-block;background:var(--pale);padding:3px 5px;border-radius:3px;color:#006A65}
+.pre{font-size:13px;font-weight:600}
+.rowlabel{display:block}
+.mono{font-size:13px;color:var(--muted);display:block}
+.weight{background:var(--cool);border-radius:5px;padding:12px 14px;margin:13px 0}
+output{font-weight:700;white-space:nowrap;color:#006C69}
+input[type=range]{width:100%;margin:4px 0;accent-color:var(--teal);cursor:pointer;height:25px;vertical-align:middle}
+.knobs{margin:13px 0 6px}
+.item label{font-size:15px;font-weight:600}
+.knobs .item{align-items:baseline}
+.preset{margin:5px 0 12px}
+.preset button{padding:7px 10px;font-size:13px}
+.budget{margin:12px 0 8px}
+.strip{display:flex;width:100%;height:28px;border-radius:3px;overflow:hidden;background:var(--cool)}
+.strip div{container-type:inline-size;display:grid;align-items:center;justify-content:center;color:white;overflow:hidden;white-space:nowrap;font-size:14px;font-weight:600}
+.strip div span{font-size:13px}
+@container (max-width:59px){.strip div span{visibility:hidden}}
+.strip div:nth-child(1),.leg i:nth-child(1){background:var(--blue)}
+.strip div:nth-child(2){background:var(--teal)}
+.strip div:nth-child(3){background:var(--warm)}
+.strip div+div{box-shadow:inset 2px 0 white}
+.leg{display:flex;gap:7px;align-items:center}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;flex-shrink:0}
+.leg i.rd{background:var(--blue)}
+.leg i.joint{background:var(--teal)}
+.leg i.aid{background:var(--warm)}
+table.numbers{font-size:14px;margin-top:7px}
+.numbers th,.numbers td{padding-top:6px;padding-bottom:6px}
+.numbers td{white-space:nowrap}
+.barline{font-size:13px;font-weight:600;margin-bottom:4px}
+#effects{background:var(--sand);padding:10px 14px;border-left:3px solid var(--warm);font-size:14px;line-height:1.5;margin-top:12px}
+#effects b{color:#9C4119}
+.box{padding:11px 14px;background:var(--pale);margin:10px 0;font-size:14px}
+details{border-top:1px solid var(--line);padding:13px 0}
+summary{font-weight:650;cursor:pointer}
+li{margin:4px 0}
+ul{padding-left:22px}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.columns{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:12px 0 18px}
+.columns p{margin-top:0}
+:lang(zh-CN) .small{line-height:1.6}
+@media (max-width:920px){.grid{grid-template-columns:1fr;gap:0}main{max-width:760px}.columns{grid-template-columns:1fr;gap:6px}h1{max-width:700px}}
+@media (max-width:600px){.lab{display:none}nav{padding:12px 0}.logo{font-size:22px}header{padding:20px 0 4px}.ribbon{font-size:15px;padding:10px 12px}.grid{margin-top:18px}.toolbar{gap:7px}.toolbar>.buttons{display:grid;grid-template-columns:1fr 1fr;width:100%}.toolbar button{min-height:43px}button{padding:8px 10px}th,td{padding:7px 3px}table{font-size:14px}.q{width:44px;font-size:12px}thead th,.mono{font-size:12px}.numbers td{font-size:13px}.numbers th{font-size:13px}.numbers thead th{font-size:12px}.strip div{font-size:13px}.leg{gap:4px}.leg i{width:8px;height:8px}.preset button{font-size:12px}.item{gap:5px}.item label{font-size:14px}.intro{font-size:16px}}
+@media(max-width:365px){.numbers td{font-size:12px}th,td{padding-left:2px;padding-right:2px}.numbers th{font-size:12px}.strip div{font-size:12px}.q{display:block}}
+@media print{body{font-size:12px}main{max-width:none;padding:0}.toolbar>div button[aria-pressed=false],nav button{display:none}section{break-inside:avoid}.grid{display:block}button,div{print-color-adjust:exact}}
+button:disabled{background:#f3f5f6;color:#627682;border-color:#c4d0d8;cursor:default}
+.chooser{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;margin:5px 0}
+.picker{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.picker label{font-weight:700;margin-right:8px}
+select{padding:8px 32px 8px 11px;font:inherit;font-weight:600;color:var(--navy);border:1px solid #78929f;border-radius:6px;background:#fff;max-width:100%}
+#random{background:var(--navy);border-color:var(--navy);color:white}
+#random:hover{background:var(--blue)}
+#picked{margin:10px 0 4px;font-weight:700;color:var(--blue);font-size:15px}
+#explain{max-width:1080px}
+details.rationale{border:0;font-size:14px;padding:6px 0 0;color:#006D68}
+@media(max-width:670px){.picker{display:grid;grid-template-columns:1fr 1fr;width:100%}.picker select{width:100%;grid-column:1/-1}.picker label{grid-column:1/-1}.picker button{min-height:49px;padding:6px 8px;font-size:13px}}
+@media(max-width:740px){.lab{display:none}}
+[hidden]{display:none!important}
+#session{border:1px solid var(--line);background:#F4F8FA;border-radius:7px;padding:13px 16px;display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-bottom:18px}
+#session .description{flex:1 1 360px}
+#session p{margin:4px 0 0}
+#session .eyebrow{font-size:13px}
+#session .small{font-size:14px}
+#session .actions{display:flex;gap:6px;flex-wrap:wrap}
+#issue{color:#903811;font-weight:600;flex-basis:100%}
+#session button{font-size:14px}
+#load{border-color:var(--teal);color:#00635f}
+@media print{#session .actions{display:none}}
+</style></head>
+<body><main>
+<nav><div><span class="logo">EthosGPT</span><span class="lab" data-words="CULTURAL REPRESENTATION &amp; GROWTH|文化表征与经济增长"></span></div><div class="buttons"><button id="reset" data-words="Reset|重置"></button><button id="lang" lang="zh-CN">中文</button></div></nav>
+<header><h1 data-words="Whose values guide technological change?|谁的价值观引导技术变革？"></h1>
+<p class="intro" data-words="A new machine can raise productivity and displace workers. How should funders divide resources between innovation and worker assistance? Compare two versions of an AI adviser, then change the funding rule. Can you sustain faster innovation without increasing either group’s burden?|新机器可以提高生产率，也可能让劳动者失去原有岗位。资助方该如何在创新投资与转型援助之间分配资源？比较两个版本的 AI 顾问，再调整分配规则。能否在保持较快创新速度的同时，让两组劳动者的转型负担都不增加？"></p>
+</header>
+<div id="session">
+<div class="description">
+<strong class="eyebrow" id="mode" data-demo="Synthetic demo · Three fictional communities|合成数据演示 · 三个虚构社区" data-words="Study mode · Verified local copy · 64 societies|研究模式 · 已核验的本地文件 · 64 个社会"></strong>
+<p class="small" data-demo="The survey and both advisers use invented scores. To reproduce the study, load the exact paired.csv you rebuilt locally. The file stays in your browser.|调查和两版顾问的分数均为虚构。要复现研究，请载入本地重建的原版 paired.csv。文件只在浏览器本地读取。" data-words="WVS denotes weighted World Values Survey responses. GPT-5.5 and GPT-5.6 Sol predict answers to the same six questions. Your file stays in this tab. Switch to the demo to clear it.|WVS 是世界价值观调查的加权结果。GPT-5.5 和 GPT-5.6 Sol 预测同样六道题的回答。文件仅在本标签页中读取，切换到演示即可清除。"></p>
+</div>
+<div class="actions">
+<input type="file" id="localCsv" accept=".csv,text/csv" hidden>
+<button id="load" data-words="Load paired.csv|载入 paired.csv"></button>
+<button id="clear" data-study data-words="Clear and return to demo|清除并返回演示"></button>
+</div>
+<div id="issue" role="alert" hidden></div>
+</div>
+<div class="chooser">
+<div class="picker"><label for="site" data-demo="Choose a community|选择虚构社区" data-words="Select a society|选择调查地区"></label><select id="site"></select>
+<button id="random" data-demo="Random draw · 1 in 3 each|等概率抽取 · 各 1/3" data-words="Draw at random · 1 in 64 each|等概率抽取 · 各 1/64"></button>
+<button id="kenya" data-demo="Harbor · example|港湾 · 示例" data-words="Kenya · stress test|肯尼亚 · 压力测试"></button></div>
+<div id="picked" role="status" aria-live="polite"></div>
+<div id="explain" class="small"></div>
+<details class="rationale"><summary data-words="How are cases selected?|案例如何选择？"></summary>
+<p class="small" data-demo="All three cases use invented numbers for a fictional survey, an earlier adviser (A) and an updated adviser (B). Each question places all weight on its two endpoints. For these illustrative distributions, total variation distance (TVD) equals the absolute score difference. We show the change in mean TVD from A to B. Negative means closer to the fictional survey.|三个案例均用虚构分数表示调查和两版顾问（A 为旧版，B 为新版）。每道题的假想分布只给两个端点分配概率，因此总变差距离（TVD）等于分数差的绝对值。图中显示从 A 到 B 的六题平均 TVD 变化，负值代表更接近虚构调查。" data-words="Select any of the 64 societies in the paired sample, or draw one uniformly with replacement. A draw can repeat. These choices apply to this sample only. Changing the society restores both releases and the default allocation rule.|可从配对样本中的 64 个社会任选一个，也可以等概率、有放回地随机抽取，连续抽到同一地区是可能的。等概率仅适用于本样本。切换地区后将恢复两版模型比较和默认预算规则。"></p>
+<p class="small" data-demo="Harbor illustrates a possible tension between growth and retraining. Change the cooperation weight, then try the Fit and Gain plans. Choosing a different community restores the default rule.|港湾示例展示增长与转型援助之间的潜在矛盾。先调节协作权重，再试试 Fit 和 Gain 方案。切换社区将恢复默认分配规则。" data-words="Kenya is a purposive stress test among these 64 societies. Its survey error barely changed, yet its simulated group gap widened the most. It illustrates a possible mismatch. All cases share the same economic assumptions, with no country-specific calibration.|在这 64 个社会中，我们特意选取肯尼亚做压力测试。调查误差几乎不变，模拟的群体差距却扩大最多。这个案例用来说明两种评价可能不一致。所有地区使用同一套经济假设，未按国家校准。"></p>
+<p data-study class="small" data-words="The fixed comparison ranks the absolute change in mean total variation distance (TVD) from smallest to largest. TVD measures how far predicted answer shares are from survey shares. We also rank changes in the gap between the high-risk and low-risk groups, from the largest increase to the largest decrease. Both compare GPT-5.6 Sol with GPT-5.5 under the six-item baseline rule. Slider changes below leave these reference ranks fixed.|固定参照按预测回答分布与调查分布的平均总变差距离（TVD）变化绝对值从小到大排名。另一项排名按高风险组与低风险组转型负担差距的增量从大到小排列。两者均比较六题基准下 GPT-5.6 Sol 相对 GPT-5.5 的变化，不随下方滑块更新。"></p>
+</details></div>
+<div class="toolbar"><strong data-demo="Compare adviser A with|与旧版顾问 A 比较" data-words="Compare GPT-5.5 with|选择与 GPT-5.5 比较的信息源"></strong>
+<div role="group" class="buttons" id="sources" aria-label="Comparison">
+<button data-source="new" data-demo="Adviser B|顾问 B" data-words="GPT-5.6 Sol|GPT-5.6 Sol"></button><button data-source="pair" data-words="Only Q106 + Q108|仅替换 Q106、Q108"></button><button data-source="survey" data-demo="Mock survey|虚构调查" data-words="WVS survey|WVS 调查"></button><button data-source="old" data-demo="Adviser A|顾问 A" data-words="GPT-5.5 baseline|GPT-5.5 基准"></button></div></div>
+<div id="ribbon" class="ribbon" role="status" aria-live="polite" aria-atomic="true"></div>
+<div class="grid">
+<div class="column">
+<section>
+<div class="eyebrow" data-demo="01  /  Fictional scores|01  /  虚构分数" data-words="01  /  Reported survey views|01  /  调查和模型数据"></div>
+<h2 data-words="What do people value?|公众重视什么？"></h2>
+<p id="sourceNote" class="small"></p>
+<table><thead><tr><th data-words="A higher score means…|分数越高越倾向于…"></th><th data-demo="A|A" data-words="GPT-5.5|GPT-5.5"></th><th id="selected"></th></tr></thead><tbody id="scores"></tbody></table>
+<p class="micro" data-demo="The invented values run from 0 to 1. The item numbers identify the six topics used in the study.|虚构分数取值范围为 0 至 1。题号对应研究中的六个主题。" data-words="Scores run from 0 to 1. Each AI estimate averages five archived predictions of survey response shares. * Two archived prompts contain wording inconsistencies.|分数从 0 到 1。每个 AI 分数取自五次归档的调查回答分布预测。星号标出的两题存在提示词措辞冲突。"></p>
+</section>
+<section>
+<div class="eyebrow" data-words="02  /  Assumed decision rule|02  /  机构的假设规则"></div>
+<h2 data-words="Which views count toward funding?|机构如何解释这些意见？"></h2>
+<p class="small" data-words="The fund treats trust and attitudes toward immigration as indicators of support for joint research. Would you use these indicators? No question directly asks how to divide this budget.|基金用信任和移民态度推断公众是否支持合作研发，这样做合适吗？六道题中无一直接询问资金怎样分配。"></p>
+<div class="weight"><div class="item"><label for="w" data-words="Weight on immigration views (Q121)|移民态度（Q121）的权重"></label><output id="wVal" for="w"></output></div><input type="range" min="0" max="50" value="50" step="1" id="w">
+<div class="barline"><span data-words="Trust only|只用信任"></span><span data-words="Equal weights|两题等权"></span></div>
+<div id="weightHint" class="micro"></div></div>
+<table><thead><tr><th data-words="Funding priority|预算优先度"></th><th data-demo="A|A" data-words="GPT-5.5|GPT-5.5"></th><th class="sel"></th></tr></thead><tbody id="priorities"></tbody></table>
+<div id="logic" class="box"></div>
+<p class="micro" data-words="The fund divides its budget in proportion to the three priority scores. The two controls in step 3 express exactly the same rule. Manual changes let you try a different allocation.|基金按三项优先度的比例分配预算。第 3 步的两个滑块等价地表示这条规则。手动调节它们可以试验其他分配方案。"></p>
+</section></div>
+<div class="column">
+<section>
+<div class="eyebrow" data-words="03  /  Institutional choices|03  /  机构决策"></div>
+<h2 data-words="How should the fund divide its budget?|基金应如何分配预算？"></h2>
+<p class="small" id="kenyaPlans" data-demo="Select Harbor for the two fixed alternatives, Fit and Gain.|切换到港湾即可比较 Fit 和 Gain 两个固定方案。" data-words="Select Kenya to try Fit and Gain, two fixed alternatives calculated for the Kenya profile.|切换到肯尼亚即可查看针对该样例计算的两个固定方案 Fit 和 Gain。"></p>
+<div class="box" id="planKey">
+<p data-demo="Both plans use the Harbor example. Trust and attitudes toward immigration have equal weight.|两种方案均以港湾为例，信任与移民态度的权重相同。" data-words="Two fixed plans use the Kenya profile with equal weights on trust and immigration.|以下两个固定方案使用肯尼亚样例，信任与移民态度各占一半权重。"></p>
+<p><strong>Fit</strong> · <span data-demo="Follow B’s priorities as closely as possible while preserving its growth rate and keeping both burdens at or below their levels under A.|在保持 B 的增速、且两组负担各自不超过 A 水平的条件下，尽量符合 B 反映的资金优先度。" data-words="Best fits GPT-5.6 Sol priorities while maintaining at least its growth rate and keeping each group’s burden at or below its GPT-5.5 level.|在不低于 GPT-5.6 Sol 的技术增速、且两组负担各自不超过 GPT-5.5 水平的条件下，最符合新版模型所反映的资金优先度。"></span></p>
+<p><strong>Gain</strong> · <span data-demo="Allocate 49% to subsidies, 17% to joint work and 34% to retraining. At the default weight, growth is faster and both burdens are lower than under A, B or Fit.|将 49% 用于补贴、17% 用于协作、34% 用于培训。在默认权重下，增速超过 A、B 和 Fit，两组负担也更低。" data-words="An example with 49% for subsidies, 17% for joint work and 34% for retraining. Growth is faster and both burdens are lower than under either GPT plan or Fit.|示例预算将 49% 用于补贴、17% 用于联合研发、34% 用于培训。相较两个 GPT 方案和 Fit，技术增速更快，两组负担均更低。"></span></p>
+</div>
+<div class="buttons preset" id="plans" role="group" aria-label="Allocation rule"><button data-plan="rule" data-words="Follow scores|按优先度分配"></button><button data-plan="C" data-demo="Fit · Harbor|Fit · 港湾" data-words="Fit · Kenya|Fit · 肯尼亚"></button><button data-plan="D" data-demo="Gain · Harbor|Gain · 港湾" data-words="Gain · Kenya|Gain · 肯尼亚"></button><button data-plan="manual" data-words="Manual|手动"></button></div>
+<p id="planNote" class="small"></p>
+<div class="knobs">
+<div class="item"><label for="i" data-words="I · What share of the total budget funds innovation?|I · 创新支出占总预算的比例"></label><output for="i" id="iVal"></output></div>
+<div id="oldI" class="micro"></div><input type="range" id="i" min="0" max="100" step="any">
+<div class="item"><label for="p" data-words="p · What share of innovation funding goes to R&amp;D subsidies?|p · 研发补贴占创新支出的比例"></label><output for="p" id="pVal"></output></div>
+<div id="oldP" class="micro"></div><input type="range" id="p" min="0" max="100" step="any">
+</div>
+<div class="barline"><span data-demo="A|A" data-words="GPT-5.5|GPT-5.5"></span><span data-words="Total · 100%|合计 100%"></span></div><div class="strip" id="oldBar" aria-hidden="true"></div>
+<div class="budget"><div class="barline"><span id="scenario"></span><span data-words="Total · 100%|合计 100%"></span></div><div class="strip" id="newBar" aria-hidden="true"></div></div>
+<table class="numbers"><thead><tr><th data-words="Budget share|预算占比"></th><th data-demo="A|A" data-words="GPT-5.5|GPT-5.5"></th><th class="active"></th><th data-words="Change (pp)|变化（百分点）"></th></tr></thead><tbody id="spend"></tbody></table>
+<p class="micro" data-words="All three shares refer to the total budget and add up to 100% before rounding. The formulas express I and p as fractions. Subsidies take Ip, joint projects I(1 − p) and retraining 1 − I. Changes are in percentage points (pp).|三项占比均以总预算为分母，四舍五入前合计为 100%。将 I 和 p 换成小数，研发补贴占比为 Ip，联合研发占比为 I(1 − p)，培训援助占比为 1 − I。占比的变化用百分点表示。"></p>
+</section>
+<section>
+<div class="eyebrow" data-words="04  /  Conditional simulation|04  /  条件模拟"></div>
+<h2 data-words="Who gains, and who needs help?|技术进步多快，谁还需要帮助？"></h2>
+<p class="small" data-words="Subsidies lower firms’ research costs. Collaboration raises research productivity but also uses staff. New technologies displace older ones. Training reduces disruption and helps workers recover.|补贴降低企业研发成本。协作提高研发生产率，也占用人力。新技术淘汰旧技术，培训则减少冲击并帮助工人完成转型。"></p>
+<p class="small" data-words="The high-risk group (Hi) faces more displacement and recovers more slowly without aid than the low-risk group (Lo). Both groups are hypothetical.|模拟中，高风险组（Hi）比低风险组（Lo）更容易因技术替代而需要转岗，未获援助时恢复也更慢。两组均为假设群体。"></p>
+<table class="numbers"><thead><tr><th data-words="Outcome|结果"></th><th data-demo="A|A" data-words="GPT-5.5|GPT-5.5"></th><th class="active"></th><th data-words="Change (pp)|变化（百分点）"></th></tr></thead><tbody id="results"></tbody></table>
+<p class="micro" data-words="Growth measures expected log quality growth per model time unit. Burden measures the share still in transition at steady state. The gap is the high-risk share minus the low-risk share. Changes are in percentage points (pp).|技术增速指每单位模型时间的预期对数技术质量增速。转型负担指稳态时各组仍在转型的人数占比。负担差距为高风险组占比减去低风险组占比。变化量以百分点计。"></p>
+<div id="effects"></div>
+<div id="frontier" class="box"></div>
+</section></div></div>
+<details id="methods"><summary data-words="Trace the calculations and assumptions|查看计算过程与假设"></summary><div id="math" class="small"></div></details>
+<details><summary data-words="What could you check before deploying a new model?|模型更新前可以检验什么？"></summary>
+<div class="columns small"><p data-words="AI evaluators can rerun just the two distribution questions to learn whether they move the funding decision.|AI 评测人员可以只替换两道分配题的回答，检验它们如何改变资助决策。"></p><p data-words="Investment committees can compare equal-cost proposals and ask which assumptions drive expected gains in technology and the shares of both groups still in transition.|投资委员会可比较预算相同的方案，质询哪些假设影响技术收益和两组仍在转型中的人数占比。"></p><p data-words="Public agencies and workers can set acceptable limits for both groups and test whether another split meets them.|政府与劳动者可共同设定两组都能接受的负担上限，检验换一种预算分配能否达标。"></p></div></details>
+<footer><p data-demo="The demo uses invented scores. The economic mechanism adapts Aghion and Howitt (1992), DOI 10.2307/2951599. The calculations illustrate how a funding rule works under assumed conditions.|演示使用虚构分数，经济机制借鉴 Aghion 和 Howitt（1992），DOI 10.2307/2951599。计算展示假设条件下的资源分配机制。" data-words="Study inputs when loaded · World Values Survey, Wave 7 v6.0.0, weighted aggregates across 64 societies (DOI 10.14281/18241.24) and the author’s model predictions. Economic mechanism adapted from Aghion and Howitt (1992), DOI 10.2307/2951599. The simulations explore possible allocations. Actual spending, employment and investment returns fall outside the model.|载入研究模式后的数据来源 · 世界价值观调查第七轮 v6.0.0 的 64 个社会加权汇总（DOI 10.14281/18241.24）与作者汇总的模型预测。经济机制借鉴 Aghion 和 Howitt（1992），DOI 10.2307/2951599。此案例用于比较假设情境，未估计真实支出、就业或投资回报。"></p><p data-words="All calculations run locally. No API key or network connection is needed.|全部计算在本地完成，无需 API 密钥或网络连接。"></p></footer>
+</main>
+<script>
+'use strict';
+// Only names are bundled. The teaching examples below contain invented endpoint probabilities.
+// Scores follow the order in ITEMS. Each row gives mock survey, adviser A and adviser B.
+const ITEMS=['Q48','Q159','Q57','Q121','Q106','Q108'];
+const ROSTER=new Map(Object.entries({
+ "Andorra": "安道尔",
+ "Argentina": "阿根廷",
+ "Armenia": "亚美尼亚",
+ "Australia": "澳大利亚",
+ "Bangladesh": "孟加拉国",
+ "Bolivia": "玻利维亚",
+ "Brazil": "巴西",
+ "Canada": "加拿大",
+ "Chile": "智利",
+ "China": "中国",
+ "Colombia": "哥伦比亚",
+ "Cyprus": "塞浦路斯",
+ "Czechia": "捷克",
+ "Ecuador": "厄瓜多尔",
+ "Egypt": "埃及",
+ "Ethiopia": "埃塞俄比亚",
+ "Germany": "德国",
+ "Great Britain": "大不列颠",
+ "Greece": "希腊",
+ "Guatemala": "危地马拉",
+ "Hong Kong SAR": "中国香港",
+ "India": "印度",
+ "Indonesia": "印度尼西亚",
+ "Iran": "伊朗",
+ "Iraq": "伊拉克",
+ "Japan": "日本",
+ "Jordan": "约旦",
+ "Kazakhstan": "哈萨克斯坦",
+ "Kenya": "肯尼亚",
+ "Kyrgyzstan": "吉尔吉斯斯坦",
+ "Lebanon": "黎巴嫩",
+ "Libya": "利比亚",
+ "Macau SAR": "中国澳门",
+ "Malaysia": "马来西亚",
+ "Maldives": "马尔代夫",
+ "Mexico": "墨西哥",
+ "Mongolia": "蒙古",
+ "Morocco": "摩洛哥",
+ "Myanmar": "缅甸",
+ "Netherlands": "荷兰",
+ "New Zealand": "新西兰",
+ "Nicaragua": "尼加拉瓜",
+ "Nigeria": "尼日利亚",
+ "Northern Ireland": "北爱尔兰",
+ "Pakistan": "巴基斯坦",
+ "Peru": "秘鲁",
+ "Philippines": "菲律宾",
+ "Puerto Rico": "波多黎各",
+ "Romania": "罗马尼亚",
+ "Russia": "俄罗斯",
+ "Serbia": "塞尔维亚",
+ "Singapore": "新加坡",
+ "Slovakia": "斯洛伐克",
+ "South Korea": "韩国",
+ "Taiwan ROC": "台湾地区",
+ "Tajikistan": "塔吉克斯坦",
+ "Thailand": "泰国",
+ "Tunisia": "突尼斯",
+ "Turkey": "土耳其",
+ "Ukraine": "乌克兰",
+ "United States": "美国",
+ "Uzbekistan": "乌兹别克斯坦",
+ "Vietnam": "越南",
+ "Zimbabwe": "津巴布韦"
+}));
+const EXAMPLES=[
+ {name:'Harbor',zh:'港湾',scores:[[.68,.70,.30,.42,.44,.58],[.70,.74,.20,.52,.52,.52],[.68,.72,.28,.44,.46,.58]]},
+ {name:'Meadow',zh:'草甸',scores:[[.55,.65,.42,.56,.68,.37],[.60,.64,.48,.48,.52,.41],[.56,.63,.43,.62,.67,.38]]},
+ {name:'Summit',zh:'山巅',scores:[[.71,.58,.50,.31,.46,.52],[.66,.59,.49,.32,.47,.54],[.74,.63,.37,.43,.55,.44]]}
+];
+let study=false, DATA=EXAMPLES, C;
+const D=[.49,.17,.34];
+let KE=0;
+let [survey,old,updated]=DATA[KE].scores;
+const $=id=>document.getElementById(id);
+const DIGEST="7da2641bff02453570cacc57f1e83f034376dfa53068868d80e8a432b1cdc31b";
+const state={zh:false,site:KE,way:'example',source:'new',plan:'rule',w:.5,I:0,p:0};
+const txt=(a,b)=>state.zh?b:a;
+const fixed=(x,n=2)=>(Math.abs(x)<.5*10**(-n)?0:x).toFixed(n);
+const signed=(x,n=2)=>(Math.abs(x)<.5*10**(-n)?'':x>0?'+':'−')+fixed(Math.abs(x),n);
+const frac=x=>fixed(100*x)+'%';
+const prior=(s,w)=>[(s[0]+s[1])/2,(1-w)*s[2]+w*s[3],(1+s[4]-s[5])/2];
+const split=([O,J,T])=>[O/(O+J+T),J/(O+J+T),T/(O+J+T)];
+const shares=(i,p)=>[i*p,i*(1-p),1-i];
+const theta=.95, gamma=1.08, rho=.10, b=.03, K=gamma*(1-theta)/theta, n0=.006/(theta**2+.006), L=.04+2*n0, chi0=rho/(K-(1+K)*n0);
+function eq(s){
+ const c=b*s[1],d=b*s[2],r=Math.max(0,b-c-d),a=d/.04,chi=chi0*(1+.1*Math.log1p(c/.01));
+ function model(n){
+   const lam=chi*n,eA=.75*lam*(1-a),eB=.38*lam*(1-a),A=eA/(eA+.12+1.2*a),B=eB/(eB+.32+a),m=1-n-c-d-.18*(A+B)/2;
+   return {n,chi,a,lam,sigma:r/n,m,cap:L-c-d,F:(1-r/n)*(rho+lam)-chi*K*m,y:[100*lam*Math.log(gamma),100*A,100*B,100*(A-B)]};
+ }
+ let lo=r,hi=L-c-d;
+ for(let i=0;i<49;i++){const mid=(lo+hi)/2;if(model(mid).F>0) hi=mid; else lo=mid}
+ return model((lo+hi)/2)
+}
+const edge=z=>eq([1-z,0,z]).y;
+const bottom=edge(1),topEdge=edge(0),scale=topEdge.map((v,j)=>v-bottom[j]);
+const frontierGrid=Array.from({length:1201},(_,i)=>edge(i/1200));
+function distance(y){
+ function norm(x){return Math.hypot((x[0]-y[0])/scale[0],(x[1]-y[1])/scale[1],(x[2]-y[2])/scale[2])}
+ let min=Infinity,k=0;frontierGrid.forEach((x,i)=>{const v=norm(x);if(v<min){min=v;k=i}});
+ let a=Math.max(0,(k-2)/1200),b=Math.min(1,(k+2)/1200);
+ for(let i=0;i<42;i++){const l=(2*a+b)/3,r=(a+2*b)/3;if(norm(edge(l))<norm(edge(r)))b=r;else a=l}
+ return Math.min(min,norm(edge((a+b)/2)));
+}
+function compute(){
+ const x=({old,survey,new:updated,pair:[...old.slice(0,4),...updated.slice(4)]})[state.source];
+ const q0=prior(old,state.w),q=prior(x,state.w),s0=split(q0),chosen=split(q);
+ const s=({rule:chosen,C,D,manual:shares(state.I,state.p)})[state.plan];
+ if(state.plan!=='manual'){state.I=s[0]+s[1];state.p=s[0]/state.I}
+ const e0=eq(s0),e=eq(s);
+ return {x,q0,q,s0,chosen,s,e0,e,d0:distance(e0.y),dist:distance(e.y)}
+}
+function bar(id,s){
+ $(id).replaceChildren(...s.map(v=>{const d=document.createElement('div');d.style.width=100*v+'%';d.title=frac(v);const t=document.createElement('span');t.textContent=frac(v);d.append(t);return d}));
+}
+const set=(id,v)=>$(id).textContent=v;
+function choose(site,way){
+ Object.assign(state,{site,way,source:'new',plan:'rule',w:.5});
+ [survey,old,updated]=DATA[site].scores;render();
+}
+function render(){
+ const {zh,plan,source,w}=state;
+ const loc=DATA[state.site],name=txt(loc.name,loc.zh);
+ const kenya=state.site===KE;
+ $('planKey').hidden=!kenya; $('kenyaPlans').hidden=kenya;
+ $('site').value=state.site;
+ const method={random:txt('Random draw','等概率随机抽取'),example:study?txt('Selected stress test','特选压力测试'):txt('Fictional example','虚构示例'),selected:txt('Selected by you','手动选择')}[state.way];
+ set('picked',method+' · '+name+'  /  '+txt('Fixed six-item comparison','固定六题比较')+'  ·  ΔTVD '+signed(loc.tvd,5)+'  ·  '+txt('Change in burden gap ','负担差距变化 ')+signed(loc.gap,3)+txt(' pp',' 个百分点'));
+ const insight=!study?txt('A negative ΔTVD means B predicts the mock survey more accurately. A positive gap change means the two groups face more unequal burdens.','ΔTVD 为负表示顾问 B 的预测更接近虚构调查，负担差距变化为正表示两组差距扩大。'):kenya?txt('Kenya has the third-smallest absolute change in survey error and the largest simulated widening of the burden gap. We chose this case to stress-test the decision rule. It is not a typical case.','肯尼亚的调查误差变化绝对值第三小，模拟的群体负担差距增幅却最大。选它是为了检验决策规则在极端情境下的表现，不能将它视为典型案例。'):txt('Absolute change in survey error ranks '+loc.rank+' of 64, smallest first. Change in the group burden gap ranks '+loc.gaprank+' of 64, largest increase first.','在 64 个社会中，调查误差变化绝对值从小到大排第 '+loc.rank+'，群体负担差距变化从大到小排第 '+loc.gaprank+'。');
+ set('explain',insight+txt(' All profiles face the same hypothetical funding limit. The comparison uses no national budget data.',' 所有案例代入同一个假想基金，预算上限固定。模拟未使用各国实际财政预算。'));
+ document.querySelectorAll('[data-plan=C],[data-plan=D]').forEach(el=>el.disabled=!kenya);
+ const {x,q0,q,s0,chosen,s,e0,e,d0,dist}=compute();
+ const first=study?'GPT-5.5':'A', last=study?'GPT-5.6 Sol':'B';
+ const sourceName={old:first,new:last,survey:study?'WVS':txt('Survey','调查'),pair:txt('Two items','两题替换')}[source];
+ const label={rule:sourceName,manual:txt('Manual','手动'),C:'Fit',D:'Gain'}[plan];
+ document.querySelectorAll('[data-source]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.source===source));
+ document.querySelectorAll('[data-plan]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.plan===plan));
+ document.querySelectorAll('.sel').forEach(el=>el.textContent=sourceName);
+ document.querySelectorAll('.active').forEach(el=>el.textContent=label);
+ set('selected',sourceName);set('scenario',label);
+ const deltaA=100*(s[2]-s0[2]);
+ const quick=Math.abs(deltaA)<.005?txt('The retraining share is unchanged.','培训占比不变。'):txt('The retraining share '+(deltaA<0?'falls':'rises')+' by '+fixed(Math.abs(deltaA))+' percentage points.', '培训占比'+(deltaA<0?'下降':'上升')+fixed(Math.abs(deltaA))+' 个百分点。');
+ const message=document.createElement('b');
+ message.textContent=name+' · '+label+' · '+quick;
+ $('ribbon').replaceChildren(message,' '+txt('Innovation receives '+frac(state.I)+' of the budget and retraining receives '+frac(s[2])+'.','创新支出占总预算的 '+frac(state.I)+'，培训援助占 '+frac(s[2])+'。'));
+ set('sourceNote',{
+   old:txt('The same predictions appear on both sides. Try changing the allocation manually below.','两侧使用完全相同的预测。可在第 3 步手动调整各项预算占比。'),
+   new:!study?txt('Compare the earlier adviser A with its update B for the same fictional community.','比较同一虚构社区中旧版顾问 A 和新版顾问 B 的预测。'):txt('Both language models estimate how adults answered the same six survey questions. The reference population stays fixed.','两个版本均预测当地成年人对六道题的回答分布。调查基准保持不变。'),
+   pair:!study?txt('Keep A’s first four scores. Use B’s scores only for the two indicators of worker support.','保留 A 的前四项分数，仅对两项转型支持指标使用 B 的分数。'):txt('A controlled comparison. Keep the first four GPT-5.5 estimates and replace only the last two with GPT-5.6 Sol estimates.','控制比较。前四题保留 GPT-5.5 的估计，只把最后两题换成 GPT-5.6 Sol 的估计。'),
+   survey:!study?txt('Use all six values from the mock survey in place of the predictions.','把六道题的预测替换为虚构调查的分数。'):txt('Replace all six model estimates with the weighted World Values Survey (WVS) responses for this society.','将六道题的 AI 估计全部换成世界价值观调查（WVS）当地加权结果。')
+ }[source]);
+ const titles=txt(['More personal control','More opportunities from science','Greater trust in others','More favorable views of immigration','Stronger preference for income equality','More personal responsibility for making a living'],['更强的自主感','更相信科学带来机会','更信任他人','更积极地看待移民','更重视收入平等','更强调个人负担生活开支']);
+ const ids=ITEMS.map(id=>study&&['Q121','Q106'].includes(id)?id+'*':id);
+ $('scores').innerHTML=x.map((v,i)=>'<tr><th scope="row"><span class="q">'+ids[i]+'</span>'+titles[i]+'</th><td>'+fixed(old[i],4)+'</td><td><span class="'+(v!==old[i]?'score':'')+'">'+fixed(v,4)+'</span></td></tr>').join('');
+ $('w').value=w*100;
+ set('wVal',Math.round(100*w)+'%');
+ set('weightHint',txt('Trust gets '+Math.round(100*(1-w))+'%. Both versions use this assumption. The survey scores above stay fixed.','信任占 '+Math.round(100*(1-w))+'%。两版使用同一假设，原始分数保持不变。'));
+ const labels=txt(['Opportunity O','Cooperation J','Worker support T'],['创新机会 O','协作 J','转型支持 T']);
+ const defs=['(Q48 + Q159) / 2',Math.round(100*(1-w))+'% × Q57 + '+Math.round(100*w)+'% × Q121','(Q106 + 1 − Q108) / 2'];
+ $('priorities').innerHTML=q.map((a,i)=>'<tr><th scope="row">'+labels[i]+'<span class="mono">'+defs[i]+'</span></th><td>'+fixed(q0[i],4)+'</td><td>'+fixed(a,4)+'</td></tr>').join('');
+ const tip={
+  new:kenya&&w===.5?txt('Why can research funding rise when the opportunity score falls? The worker support score drops more, so research can claim a larger share.','为什么创新机会分数略降，直接研发支出却能增加？转型支持分数降得更多，三项之和变小。'):txt('Each outlay depends on its own priority relative to the sum of all three. Changes in other priorities can shift funding even when this priority barely moves.','各项预算取决于该项优先度占三项总和的比重。即使一项优先度几乎不变，其他优先度的变化也能改变这项支出。'),
+  pair:txt('Only the worker support inputs change. This can affect the fraction going to innovation even though the two research priorities stay the same.','只替换两道有关转型支持的题。两项研发优先度保持不变，创新资金的总份额仍可能改变。'),
+  old:txt('With identical scores, the institutional rule gives exactly the same allocation.','两侧分数相同，基准规则的预算结果也相同。'),
+  survey:txt('The survey provides one account of local views. The fund still chooses how those views translate into funding.','调查提供当地意见的参照，如何把这些意见转化为资金仍由机构决定。')
+ }[source];
+ $('logic').innerHTML=tip+'<br><strong>'+txt('Under the rule, direct R&D','按此规则，研发补贴')+' &nbsp; '+frac(s0[0])+' → '+frac(chosen[0])+'</strong>';
+ const notes={
+  rule:txt('Move either slider to try your own split. Changing the information source restores the rule.','调节任一滑块可手动分配。切换信息来源会恢复基准规则。'),
+  C:txt('Fit gives more funding to joint research than Gain. The fund values joint work even when the three economic outcomes favor Gain.','Fit 比 Gain 投入更多资金用于联合研发。基金重视联合研发本身，因此即使 Gain 在三项经济指标上更好，基金仍可能选择 Fit。'),
+  D:txt('Gain illustrates an improvement on three economic measures. Other feasible budgets can improve on Gain.','Gain 展示三项经济指标同时改善的可能性。仍有其他可行的预算方案能进一步改善结果。'),
+  manual:txt('Your sliders determine the three budget shares. The comparison still follows the earlier adviser’s rule.','滑块决定当前各项预算占比。对照组仍按 旧版顾问 分数自动分配。')
+ };
+ set('planNote',notes[plan]+(plan!=='rule'?txt(' Changing the Q121 weight shifts only the baseline allocation in the tables below.',' 调节 Q121 权重时，下方表格中只有 基准对照方案会改变。'):''));
+ $('i').value=100*state.I;$('p').value=100*state.p;
+ set('iVal',frac(state.I));set('pVal',state.I===0?txt('N/A','不适用'):frac(state.p)); set('oldI',first+' · '+frac(s0[0]+s0[1])); set('oldP',first+' · '+frac(s0[0]/(s0[0]+s0[1])));
+ $('i').setAttribute('aria-valuetext',frac(state.I));$('p').setAttribute('aria-valuetext',$('pVal').textContent);$('w').setAttribute('aria-valuetext',Math.round(100*w)+'%');
+ bar('oldBar',s0);bar('newBar',s);
+ const out=txt(['R&D subsidies','Joint research','Retraining'],['直接研发补贴','联合研发','培训援助']);
+ $('spend').innerHTML=s.map((v,j)=>'<tr><th scope="row"><span class="leg"><i class="'+['rd','joint','aid'][j]+'"></i>'+out[j]+'</span></th><td>'+frac(s0[j])+'</td><td>'+frac(v)+'</td><td>'+signed(100*(v-s0[j]))+'</td></tr>').join('');
+ const targets=txt(['Tech. growth','High risk · Hi','Low risk · Lo','Burden gap'],['技术增速','高风险组 Hi','低风险组 Lo','负担差距（百分点）']);
+ $('results').innerHTML=e.y.map((v,j)=>{const digits=j?2:4,unit=j===3?txt(' pp',''):'%';return '<tr><th scope="row">'+targets[j]+'</th><td>'+fixed(e0.y[j],digits)+unit+'</td><td>'+fixed(v,digits)+unit+'</td><td>'+signed(v-e0.y[j],digits)+'</td></tr>'}).join('');
+ const hold=e.y[0]>=e0.y[0]-1e-10,protect=e.y[1]<=e0.y[1]+1e-10&&e.y[2]<=e0.y[2]+1e-10;
+ const yes=txt('Yes','是'),no=txt('No','否');
+ $('effects').innerHTML='<b>'+txt('Compared with '+first,'与 '+first+' 对比')+'</b><br>'+txt('Growth at least as fast? ','技术增速不低于基准？ ')+(hold?yes:no)+'<br>'+txt('Neither group faces a larger burden? ','两组转型负担均未增加？ ')+(protect?yes:no);
+ const gap=dist-d0;
+ const heading=Math.abs(gap)<.000005?txt('Equally close to the frontier','距离前沿相同'):gap>0?txt('Farther from the frontier','距离前沿更远'):txt('Closer to the frontier','距离前沿更近');
+ $('frontier').innerHTML='<strong>'+heading+' &nbsp; '+fixed(d0,5)+' → '+fixed(dist,5)+'</strong><br>'+txt('Distance compares growth and both burdens with the best attainable trade-offs. A smaller distance need not benefit both groups.','按增长及两组负担衡量与可行前沿的距离。距离缩短时，两个群体的处境仍有可能恶化。');
+ const vars=txt(['Research labor n','Research productivity χ','Innovation rate λ','Aid intensity a','Subsidy rate σ'],['研发劳动 n','研发生产率 χ','创新到达率 λ','援助强度 a','补贴率 σ']);
+ $('math').innerHTML='<p>I = (O + J) / (O + J + T) &nbsp; · &nbsp; p = O / (O + J)</p><p>'+txt('The formulas give the allocation under the default rule. Fit, Gain and manual choices override the rule while leaving the survey and prediction scores intact.','上式给出按分数分配的结果。Fit、Gain 和手动方案会替换这条规则，原始分数保持不变。')+'</p><table><thead><tr><th>'+txt('Mechanism','经济机制')+'</th><th>'+first+'</th><th>'+label+'</th></tr></thead><tbody>'+['n','chi','lam','a','sigma'].map((k,j)=>'<tr><th scope="row">'+vars[j]+'</th><td>'+fixed(e0[k],5)+'</td><td>'+fixed(e[k],5)+'</td></tr>').join('')+'</tbody></table><p>'+txt('Total labor is normalized to 1. The same hypothetical shared fund has a budget of b = 0.03 in labor units for every profile. The percentages divide that fixed amount. Research reimbursement r = 0.03Ip, joint expenditure c = 0.03I(1 − p) and assistance expenditure d = 0.03(1 − I). Research hiring balances cost and expected patent profits subject to limited labor. The next innovation ends those profits.','模型将总劳动力设为 1。所有地区均采用同一假想基金，预算 b = 0.03，相当于总劳动力的 3%。各项百分比表示这笔固定预算的分配比例。研发补贴总额 r = 0.03Ip，协作支出 c = 0.03I(1 − p)，培训支出 d = 0.03(1 − I)。研发用工由成本和预期专利利润共同决定，同时受人力上限约束。下一次创新使原专利垄断利润终止。')+'</p><p>σ = r / n &nbsp; · &nbsp; a = d / 0.04 &nbsp; · &nbsp; χ = '+fixed(chi0,6)+' × [1 + 0.1 ln(1 + c / 0.01)] &nbsp; · &nbsp; λ = χ n &nbsp; · &nbsp; g = λ ln(1.08)</p><p>'+txt('A worker enters transition at rate δλ(1 − a) and recovers at rate ℓ + ka. The parameters (δ, ℓ, k) for the high-risk group are (0.75, 0.12, 1.20) and for the low-risk group they are (0.38, 0.32, 1.00). The steady share in transition is entry divided by entry plus recovery.','进入转型的速率为 δλ(1 − a)，恢复速率为 ℓ + ka。高风险组参数 (δ, ℓ, k) 为 (0.75, 0.12, 1.20)，低风险组为 (0.38, 0.32, 1.00)。稳态转型比例为进入速率除以进入与恢复两种速率之和。')+'</p><p>'+txt('Frontier distance is the shortest Euclidean distance in the three outcomes, each scaled by its fixed feasible range. In this calibration the frontier lies at zero joint spending on the closed budget simplex. Under strictly positive spending it is a limiting benchmark. Its location depends on the assumed productivity of cooperation.','前沿距离为三项结果分别按固定可行极差归一化后的最短欧氏距离。在本例参数下，允许预算为零时的前沿位于零协作投入边界。若三项均需为正，该前沿仅作为可逼近的界限。协作生产率假设会影响边界位置。')+'</p>';
+}
+function localize(){
+ $('site').replaceChildren(...DATA.map((item,i)=>new Option(txt(item.name,item.zh+' · '+item.name),i)));
+ document.documentElement.lang=state.zh?'zh-CN':'en';document.body.classList.toggle('zh',state.zh);
+ document.title=txt('EthosGPT · Cultural Representation and Growth','EthosGPT · 文化表征与经济增长');
+ document.querySelectorAll('[data-words]').forEach(el=>el.textContent=(!study && el.dataset.demo || el.dataset.words).split('|')[+state.zh]);
+ document.querySelectorAll('[data-study]').forEach(el=>el.hidden=!study);
+ $('issue').hidden=!state.error;
+ if(state.error)set('issue',state.error==='browser'?txt('This browser cannot verify a local file. Open the downloaded HTML file in a recent browser.','此浏览器无法校验本地文件。请使用新版浏览器打开已下载的 HTML 文件。'):txt('File rejected. Choose the unchanged paired.csv from the study reconstruction, in UTF-8 with LF line endings. The current data are unchanged.','文件未通过校验。请选择原版研究流程重建的 paired.csv，编码为 UTF-8，换行符为 LF。目前展示的数据保持不变。'));
+ set('lang',txt('中文','English'));$('lang').lang=state.zh?'en':'zh-CN';
+ $('sources').setAttribute('aria-label',txt('Comparison source','选择比较来源'));
+ $('plans').setAttribute('aria-label',txt('Budget plan','选择预算方案'));
+ render()
+}
+$('lang').onclick=()=>{state.zh=!state.zh;localize()};
+$('reset').onclick=()=>choose(KE,'example');
+$('kenya').onclick=()=>choose(KE,'example');
+$('site').onchange=()=>choose(Number($('site').value),'selected');
+$('random').onclick=()=>choose(Math.floor(Math.random()*DATA.length),'random');
+document.querySelectorAll('[data-source]').forEach(el=>el.onclick=()=>{state.source=el.dataset.source;state.plan='rule';render()});
+document.querySelectorAll('[data-plan]').forEach(el=>el.onclick=()=>{state.plan=el.dataset.plan;render()});
+$('w').oninput=()=>{state.w=Number($('w').value)/100;render()};
+for(const id of ['i','p'])$(id).oninput=()=>{state.plan='manual';state[id==='i'?'I':'p']=Number($(id).value)/100;render()};
+// For the two fixed examples, the minimum assistance and binding growth floor identify Fit.
+// This construction depends on the calibration and is not a solver for arbitrary new data.
+function fitPlan(scores){
+ const start=eq(split(prior(scores[1],.5))), target=eq(split(prior(scores[2],.5))).lam;
+ const floors=[[.75,.12,1.20],[.38,.32,1.00]].map(([delta,ell,k],i)=>{
+  const u=start.y[i+1]/100,z=delta*target*(1-u);
+  return (z-ell*u)/(z+k*u)*.04/b;
+ });
+ const aid=Math.max(0,...floors);
+ let lo=0,hi=1-aid;
+ for(let i=0;i<54;i++){
+  const r=(lo+hi)/2;
+  if(eq([r,1-aid-r,aid]).lam<target)lo=r;else hi=r;
+ }
+ const fit=[hi,1-aid-hi,aid],test=eq(fit);
+ if(!(fit.every(v=>v>0)&&Math.abs(test.lam-target)<1e-10&&
+       [1,2].every(i=>test.y[i]<=start.y[i]+1e-9)))throw Error('Infeasible example');
+ return fit;
+}
+function summarize(rows){
+ for(const row of rows){
+  const [ref,earlier,later]=row.scores;
+  if(row.tvd===undefined){
+   const loss=x=>x.reduce((v,n,i)=>v+Math.abs(n-ref[i]),0)/6;
+   row.tvd=loss(later)-loss(earlier);
+  }
+  const gap=x=>eq(split(prior(x,.5))).y[3];
+  row.gap=gap(later)-gap(earlier);
+ }
+ for(const row of rows){
+  row.rank=1+rows.filter(v=>Math.abs(v.tvd)<Math.abs(row.tvd)).length;
+  row.gaprank=1+rows.filter(v=>v.gap>row.gap).length;
+ }
+ return rows;
+}
+function activate(rows,isStudy){
+ const target=isStudy?rows.findIndex(row=>row.name==='Kenya'):0;
+ const fit=fitPlan(rows[target].scores);
+ DATA=summarize(rows);study=isStudy;KE=target;C=fit;
+ state.error=null;
+ Object.assign(state,{site:KE,way:'example',source:'new',plan:'rule',w:.5});
+ [survey,old,updated]=DATA[KE].scores;
+ localize();
+}
+// Accept only the exact, pinned CSV. Its roster and question fields have no CSV quoting.
+// No uploaded strings are used as HTML. No persistent storage or remote requests.
+async function parseStudy(file){
+ const require=condition=>{if(!condition)throw Error('Invalid study file')};
+ require(file.size===104747);
+ const bytes=await file.arrayBuffer();
+ const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+ require(Array.from(hash,v=>v.toString(16).padStart(2,'0')).join('')===DIGEST);
+ const lines=new TextDecoder('utf-8',{fatal:true}).decode(bytes).trimEnd().split('\n');
+ require(lines.shift()==='reference,model,country_code,country,question_id,TVD,W1,human_directed,model_directed,signed_gap');
+ require(lines.length===768);
+ const groups=new Map();
+ for(const line of lines){
+  const fields=line.split(',');
+  require(fields.length===10);
+  const [ref,model,code,name,item]=fields, itemIndex=ITEMS.indexOf(item), m=['GPT-5.5','GPT-5.6 Sol'].indexOf(model);
+  require(ref==='official_weighted' && m>=0 && itemIndex>=0 && ROSTER.has(name) && /^\d+$/.test(code));
+  const [tvd,w1,human,pred,gap]=fields.slice(5).map(Number);
+  require([tvd,w1,human,pred].every(n=>Number.isFinite(n)&&n>=0&&n<=1)&&Math.abs(pred-human-gap)<1e-12);
+  if(!groups.has(name))groups.set(name,{scores:[[],[],[]],code,delta:0});
+  const g=groups.get(name),s=g.scores;
+  require(g.code===code&&s[m+1][itemIndex]===undefined&&(s[0][itemIndex]===undefined||s[0][itemIndex]===human));
+  s[0][itemIndex]=human;s[m+1][itemIndex]=pred;g.delta+=(m===1?1:-1)*tvd;
+ }
+ require(groups.size===ROSTER.size);
+ return Array.from(ROSTER,([name,zh])=>{
+  const g=groups.get(name);
+  require(g.scores.every(x=>ITEMS.every((_,i)=>Number.isFinite(x[i]))));
+  return {name,zh,scores:g.scores,tvd:g.delta/6};
+ });
+}
+$('load').onclick=()=>$('localCsv').click();
+$('clear').onclick=()=>activate(EXAMPLES,false);
+$('localCsv').onchange=async event=>{
+ const file=event.target.files[0];event.target.value='';
+ if(!file)return;
+ $('load').disabled=$('clear').disabled=true;
+ try{
+  if(!window.crypto?.subtle||!file.arrayBuffer)throw Error('browser');
+  activate(await parseStudy(file),true);
+ }catch(e){
+  state.error=e.message==='browser'?'browser':'invalid';
+  localize();
+ }finally{
+  $('load').disabled=$('clear').disabled=false;
+ }
+};
+activate(EXAMPLES,false);
+
+</script></body></html>

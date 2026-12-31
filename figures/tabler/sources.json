@@ -1,0 +1,50 @@
+{
+  "users-group": {
+    "url": "https://github.com/tabler/tabler-icons/blob/main/icons/outline/users-group.svg",
+    "blob_sha": "0daf3b62a1287ef431cb00962ccace5b43c1f914"
+  },
+  "cpu": {
+    "url": "https://github.com/tabler/tabler-icons/blob/main/icons/outline/cpu.svg",
+    "blob_sha": "be15bde22aeaf54c4505a9d0338c32a67d146264"
+  },
+  "chart-histogram": {
+    "url": "https://github.com/tabler/tabler-icons/blob/main/icons/outline/chart-histogram.svg",
+    "blob_sha": "68eb9bf2e5acda6b1f57cfcb72a65a9a7f981dd3"
+  },
+  "building-bank": {
+    "url": "https://github.com/tabler/tabler-icons/blob/main/icons/outline/building-bank.svg",
+    "blob_sha": "116ef8a2f1c4521a117aacc4b189348ddf2b2710"
+  },
+  "building-factory-2": {
+    "url": "https://github.com/tabler/tabler-icons/blob/main/icons/outline/building-factory-2.svg",
+    "blob_sha": "70990caa47c8020288ced7dd534f5dd9cb7d8583"
+  },
+  "microscope": {
+    "url": "https://github.com/tabler/tabler-icons/blob/main/icons/outline/microscope.svg",
+    "blob_sha": "7a075935782c93b0688aa387e2a8e6aea617890f"
+  },
+  "school": {
+    "url": "https://github.com/tabler/tabler-icons/blob/main/icons/outline/school.svg",
+    "blob_sha": "5aef27951c16c31c869a7e8ea7ad484aa54d88bd"
+  },
+  "trending-up": {
+    "url": "https://github.com/tabler/tabler-icons/blob/main/icons/outline/trending-up.svg",
+    "blob_sha": "60163b617388b62d8c111f44e3aa3e19ce38fa77"
+  },
+  "scale": {
+    "url": "https://github.com/tabler/tabler-icons/blob/main/icons/outline/scale.svg",
+    "blob_sha": "ae49310b57f7e78e6d06e33cc1e251609d9ce65d"
+  },
+  "bulb": {
+    "url": "https://github.com/tabler/tabler-icons/blob/main/icons/outline/bulb.svg",
+    "blob_sha": "4483b64cd676b00773e42f2fdef474597a844fd0"
+  },
+  "file-certificate": {
+    "url": "https://github.com/tabler/tabler-icons/blob/main/icons/outline/file-certificate.svg",
+    "blob_sha": "21225308213f8932005ccdc3c1153fa8b3712ad3"
+  },
+  "user-check": {
+    "url": "https://github.com/tabler/tabler-icons/blob/main/icons/outline/user-check.svg",
+    "blob_sha": "b55c5ce501d591e429acca0f6c17314f79af671c"
+  }
+}

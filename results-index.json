@@ -1,0 +1,226 @@
+{
+  "version": 1,
+  "results": [
+    {
+      "result_id": "R1",
+      "reported_result_or_boundary": "41 of 64 societies have lower category-share error and 23 have higher error.",
+      "original_sources": [
+        "https://doi.org/10.14281/18241.24",
+        "https://github.com/sunshineluyao/EthosGPT-v2/tree/4ce0359ef6b9b6045b1a7f439a407f8429837fd9/experiments/gpt55_gpt56_64country/outputs"
+      ],
+      "query_code": [
+        "adapter/archive.py",
+        "adapter/rebuild_pairs.py"
+      ],
+      "queried_data": [
+        "../private/WVS7.zip",
+        "../private/predictions/gpt-5.5_scores.jsonl",
+        "../private/predictions/gpt-5.6-sol_scores.jsonl"
+      ],
+      "process_code": [
+        "adapter/rebuild_pairs.py"
+      ],
+      "processed_data": [
+        "../study/input/paired.csv"
+      ],
+      "analysis_code": [
+        "validate/audit.py"
+      ],
+      "result_outputs": [
+        "../study/results/audit.json",
+        "../study/results/item_loss_comparisons.csv"
+      ],
+      "commands": [
+        "python -B reproduce.py --wvs ../private/WVS7.zip --archive ../private/predictions --out ../study"
+      ],
+      "evidence_status": "DERIVED",
+      "access": "Authorized local inputs required. The public example is separate.",
+      "interpretation_boundary": "Weighted survey comparison conditional on two archived releases.",
+      "data_revision": {
+        "WVS": "WVS7 v6.0.0",
+        "predictions": "4ce0359ef6b9b6045b1a7f439a407f8429837fd9",
+        "paired_sha256": "7da2641bff02453570cacc57f1e83f034376dfa53068868d80e8a432b1cdc31b"
+      }
+    },
+    {
+      "result_id": "R2",
+      "reported_result_or_boundary": "Of the 41, 24 exhibit faster innovation and higher burdens for both groups and a larger gap.",
+      "original_sources": [
+        "https://doi.org/10.14281/18241.24",
+        "https://github.com/sunshineluyao/EthosGPT-v2/tree/4ce0359ef6b9b6045b1a7f439a407f8429837fd9/experiments/gpt55_gpt56_64country/outputs"
+      ],
+      "query_code": [
+        "adapter/archive.py",
+        "adapter/rebuild_pairs.py"
+      ],
+      "queried_data": [
+        "../private/WVS7.zip",
+        "../private/predictions/gpt-5.5_scores.jsonl",
+        "../private/predictions/gpt-5.6-sol_scores.jsonl"
+      ],
+      "process_code": [
+        "adapter/rebuild_pairs.py",
+        "src/allocations.py",
+        "src/mechanism.py"
+      ],
+      "processed_data": [
+        "../study/input/paired.csv",
+        "../study/src/policies.json"
+      ],
+      "analysis_code": [
+        "src/transfer.py",
+        "validate/check64.py"
+      ],
+      "result_outputs": [
+        "../study/results/all64.csv"
+      ],
+      "commands": [
+        "python -B reproduce.py --wvs ../private/WVS7.zip --archive ../private/predictions --out ../study"
+      ],
+      "evidence_status": "SYNTHETIC",
+      "access": "Authorized local inputs required. The public example is separate.",
+      "interpretation_boundary": "Model outcomes under a common rule and fixed parameters. No estimates of actual employment effects.",
+      "data_revision": {
+        "WVS": "WVS7 v6.0.0",
+        "predictions": "4ce0359ef6b9b6045b1a7f439a407f8429837fd9",
+        "paired_sha256": "7da2641bff02453570cacc57f1e83f034376dfa53068868d80e8a432b1cdc31b"
+      }
+    },
+    {
+      "result_id": "R3",
+      "reported_result_or_boundary": "Dropping Q121 from the funding rule reverses 14 frontier-distance comparisons.",
+      "original_sources": [
+        "https://doi.org/10.14281/18241.24",
+        "https://github.com/sunshineluyao/EthosGPT-v2/tree/4ce0359ef6b9b6045b1a7f439a407f8429837fd9/experiments/gpt55_gpt56_64country/outputs"
+      ],
+      "query_code": [
+        "adapter/archive.py",
+        "adapter/rebuild_pairs.py"
+      ],
+      "queried_data": [
+        "../private/WVS7.zip",
+        "../private/predictions/gpt-5.5_scores.jsonl",
+        "../private/predictions/gpt-5.6-sol_scores.jsonl"
+      ],
+      "process_code": [
+        "adapter/rebuild_pairs.py",
+        "src/allocations.py",
+        "src/mechanism.py"
+      ],
+      "processed_data": [
+        "../study/input/paired.csv",
+        "../study/src/policies.json"
+      ],
+      "analysis_code": [
+        "src/transfer.py",
+        "validate/check64.py"
+      ],
+      "result_outputs": [
+        "../study/results/all64.csv",
+        "../study/results/weights.csv"
+      ],
+      "commands": [
+        "python -B reproduce.py --wvs ../private/WVS7.zip --archive ../private/predictions --out ../study"
+      ],
+      "evidence_status": "SYNTHETIC",
+      "access": "Authorized local inputs required. The public example is separate.",
+      "interpretation_boundary": "The six-item survey comparison remains fixed.",
+      "data_revision": {
+        "WVS": "WVS7 v6.0.0",
+        "predictions": "4ce0359ef6b9b6045b1a7f439a407f8429837fd9",
+        "paired_sha256": "7da2641bff02453570cacc57f1e83f034376dfa53068868d80e8a432b1cdc31b"
+      }
+    },
+    {
+      "result_id": "R4",
+      "reported_result_or_boundary": "Fit preserves newer growth and limits each burden to its earlier level. Gain improves the three outcomes relative to Fit.",
+      "original_sources": [
+        "https://doi.org/10.14281/18241.24",
+        "https://github.com/sunshineluyao/EthosGPT-v2/tree/4ce0359ef6b9b6045b1a7f439a407f8429837fd9/experiments/gpt55_gpt56_64country/outputs"
+      ],
+      "query_code": [
+        "adapter/archive.py",
+        "adapter/rebuild_pairs.py"
+      ],
+      "queried_data": [
+        "../private/WVS7.zip",
+        "../private/predictions/gpt-5.5_scores.jsonl",
+        "../private/predictions/gpt-5.6-sol_scores.jsonl"
+      ],
+      "process_code": [
+        "adapter/rebuild_pairs.py",
+        "src/allocations.py",
+        "src/mechanism.py"
+      ],
+      "processed_data": [
+        "../study/input/paired.csv",
+        "../study/src/policies.json"
+      ],
+      "analysis_code": [
+        "src/economy.py",
+        "validate/allocations.py"
+      ],
+      "result_outputs": [
+        "../study/results/scenarios.csv",
+        "../study/results/items.csv"
+      ],
+      "commands": [
+        "python -B reproduce.py --wvs ../private/WVS7.zip --archive ../private/predictions --out ../study"
+      ],
+      "evidence_status": "SYNTHETIC",
+      "access": "Authorized local inputs required. The public example is separate.",
+      "interpretation_boundary": "Selected Kenya profile. The certificate is specific to the model and constraints.",
+      "data_revision": {
+        "WVS": "WVS7 v6.0.0",
+        "predictions": "4ce0359ef6b9b6045b1a7f439a407f8429837fd9",
+        "paired_sha256": "7da2641bff02453570cacc57f1e83f034376dfa53068868d80e8a432b1cdc31b"
+      }
+    },
+    {
+      "result_id": "R5",
+      "reported_result_or_boundary": "Model paths and collaboration floors expose how constraints and horizon affect comparisons.",
+      "original_sources": [
+        "https://doi.org/10.14281/18241.24",
+        "https://github.com/sunshineluyao/EthosGPT-v2/tree/4ce0359ef6b9b6045b1a7f439a407f8429837fd9/experiments/gpt55_gpt56_64country/outputs"
+      ],
+      "query_code": [
+        "adapter/archive.py",
+        "adapter/rebuild_pairs.py"
+      ],
+      "queried_data": [
+        "../private/WVS7.zip",
+        "../private/predictions/gpt-5.5_scores.jsonl",
+        "../private/predictions/gpt-5.6-sol_scores.jsonl"
+      ],
+      "process_code": [
+        "adapter/rebuild_pairs.py",
+        "src/allocations.py",
+        "src/mechanism.py"
+      ],
+      "processed_data": [
+        "../study/input/paired.csv",
+        "../study/src/policies.json"
+      ],
+      "analysis_code": [
+        "src/economy.py",
+        "validate/check64.py"
+      ],
+      "result_outputs": [
+        "../study/results/paths.csv",
+        "../study/results/floors.csv",
+        "../study/results/frontier.csv"
+      ],
+      "commands": [
+        "python -B reproduce.py --wvs ../private/WVS7.zip --archive ../private/predictions --out ../study"
+      ],
+      "evidence_status": "SYNTHETIC",
+      "access": "Authorized local inputs required. The public example is separate.",
+      "interpretation_boundary": "Model time starts with both groups at 8% in transition.",
+      "data_revision": {
+        "WVS": "WVS7 v6.0.0",
+        "predictions": "4ce0359ef6b9b6045b1a7f439a407f8429837fd9",
+        "paired_sha256": "7da2641bff02453570cacc57f1e83f034376dfa53068868d80e8a432b1cdc31b"
+      }
+    }
+  ]
+}

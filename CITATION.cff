@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite the EthosGPT research software and the sources of any data you use."
+type: software
+title: "EthosGPT: Whose Values Guide Technological Change? Cultural Representation, Language-Model Updates, and Creative Destruction"
+authors:
+  - family-names: Zhang
+    given-names: Luyao
+    orcid: "https://orcid.org/0000-0002-1183-2254"
+    affiliation: "Social Science Division and Digital Innovation Research Center, Duke Kunshan University"
+repository-code: "https://github.com/EthosGPT/TAIG2026-replication"
+license: MIT
+keywords:
+  - cultural representation
+  - language models
+  - creative destruction
+  - sustainable growth
+  - reproducible research

@@ -1,0 +1,37 @@
+{
+  "scenarios.csv": {
+    "decimals": 6,
+    "rows": 5,
+    "hash": "debd1b570c4a66c36d682d66bf39c956d6812be7ce84c8c653e2d94060056667"
+  },
+  "paths.csv": {
+    "decimals": 6,
+    "rows": 10005,
+    "hash": "55e8f294b3f312b4750e5c2900d8e38078f8520df9c525c3b3b5082ffa68a7b8"
+  },
+  "items.csv": {
+    "decimals": 6,
+    "rows": 12,
+    "hash": "be0616562ab2ec3d637021ba0a476d0e42eb4f893c40a7ba75f014dc5dca85a6"
+  },
+  "all64.csv": {
+    "decimals": 6,
+    "rows": 64,
+    "hash": "0f16a278e104ae0baca184374d7a6305c45534cd049a3e2e2a8f3cac2ce27273"
+  },
+  "floors.csv": {
+    "decimals": 6,
+    "rows": 16,
+    "hash": "c521052c977606d38349a4b98b3151c7a01a24b82f423bd2378a75202fea2bbf"
+  },
+  "weights.csv": {
+    "decimals": 6,
+    "rows": 251,
+    "hash": "1336a43ffa154cee5b8998d3aee5cbc9e476598cf3cb16dc226c6babe49d05dd"
+  },
+  "item_loss_comparisons.csv": {
+    "decimals": 6,
+    "rows": 12,
+    "hash": "c828406089eb8b2208ff2c010869a562d591855e7268ee3da252966cb030db71"
+  }
+}

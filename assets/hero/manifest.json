@@ -1,0 +1,20 @@
+{
+  "title": "Whose values guide technological change?",
+  "desktop": "hero.svg",
+  "mobile": "hero-mobile.svg",
+  "source": "build_hero.py",
+  "command": "python -B assets/hero/build_hero.py ../study/results/all64.csv",
+  "sequence": [
+    "Consult an AI adviser",
+    "Measure whose views are represented",
+    "Choose innovation and transition shares",
+    "Split innovation funding",
+    "Compare growth and worker burdens",
+    "Reconsider the allocation"
+  ],
+  "evidence": {
+    "R1": "41 of 64 profiles have lower category-share error.",
+    "R2": "24 of the 41 show faster innovation, higher burdens in both groups and a wider gap in the simulation."
+  },
+  "boundary": "The balance illustrates a choice. Its geometry does not encode spending levels."
+}

@@ -1,0 +1,10 @@
+# Only public code, credits, fixed map positions and reviewed previews belong here.
+/output/
+/comparison/
+/charts/
+/art/*.svg
+/art/geo/rebuilt/
+/art/geo/societies.csv
+/EthosGPT-Figures.pdf
+/EthosGPT-Galleries.drawio
+/layout.json
