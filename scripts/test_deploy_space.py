@@ -1,5 +1,6 @@
 """No credentials, network calls, or Hub writes. Exercise the real publication gates."""
 from hashlib import sha1
+from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace as Obj
@@ -91,6 +92,34 @@ class DeploymentTests(TestCase):
         self.api.list_repo_tree.return_value = tree(self.files)
         self.publish()
         self.api.create_commit.assert_called_once()
+
+    def test_public_static_host_and_browser_gate(self):
+        self.info.private = False
+        self.api.list_repo_tree.return_value = tree(self.files)
+        output = self.folder / "outputs"
+        urls = []
+
+        def read(url, timeout):
+            prefix = "https://zlysunshine-ethosgpt.static.hf.space/"
+            self.assertTrue(url.startswith(prefix))
+            name = url[len(prefix):].split("?")[0]
+            urls.append(name)
+            body = self.files[name]
+            if name == "index.html":
+                body = b"<!-- platform header -->" + body
+            stream = BytesIO(body)
+            stream.geturl = lambda: url
+            return stream
+
+        with patch.dict(app.os.environ, {"GITHUB_OUTPUT": str(output)}), patch.object(app, "urlopen", read):
+            self.publish()
+            self.assertEqual(output.read_text(), "public_verified=true\n")
+            self.assertEqual(urls, ["index.html", "engine.js", "app.js", "scene.js", "style.css"])
+            self.assertFalse(app.public_smoke(dict(self.files, **{"engine.js": b"stale"}), self.info.sha))
+            output.unlink()
+            self.info.private = True
+            self.publish()
+            self.assertFalse(output.exists())
 
     def test_detects_a_bad_upload(self):
         self.api.create_commit.return_value = Obj(oid="2" * 40)

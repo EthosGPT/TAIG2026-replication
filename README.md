@@ -2,12 +2,14 @@
 
 *Cultural Representation, Language-Model Updates, and Creative Destruction*
 
+[![Open EthosGPT in Hugging Face Spaces](https://huggingface.co/datasets/huggingface/badges/resolve/main/open-in-hf-spaces-md.svg)](https://huggingface.co/spaces/zlysunshine/EthosGPT) &nbsp; [**44-second tour and controls**](#try-a-funding-decision) · [Read the paper](https://arxiv.org/abs/2504.09861)
+
 <picture>
   <source media="(max-width: 720px)" srcset="assets/hero/hero-mobile.svg">
   <img src="assets/hero/hero.svg" width="100%" alt="Public and private funders consult AI about local priorities. They weigh innovation investment against worker assistance. A model update reduced average prediction error in 41 of 64 societies. In 24 of those 41 simulations, innovation accelerated, both groups faced heavier transition burdens and the gap widened. Can funders keep the faster pace while protecting both groups?">
 </picture>
 
-[**3D experiment**](#try-a-funding-decision) · [**Open in Google Colab**](https://colab.research.google.com/github/EthosGPT/TAIG2026-replication/blob/main/tutorial/EthosGPT-Plot-by-Plot.ipynb) · [**Offline simulator**](https://raw.githubusercontent.com/EthosGPT/TAIG2026-replication/main/EthosGPT-Lab.html) · [**Five figures**](figures/README.md) · [**Reproduce the study**](REPRODUCIBILITY.md) · [**Data access**](DATA_LICENSE.md) · [**MIT code**](LICENSE)
+[**Launch the 3D experiment**](https://huggingface.co/spaces/zlysunshine/EthosGPT) · [**Open in Google Colab**](https://colab.research.google.com/github/EthosGPT/TAIG2026-replication/blob/main/tutorial/EthosGPT-Plot-by-Plot.ipynb) · [**Offline simulator**](https://raw.githubusercontent.com/EthosGPT/TAIG2026-replication/main/EthosGPT-Lab.html) · [**Five figures**](figures/README.md) · [**Reproduce the study**](REPRODUCIBILITY.md) · [**Data access**](DATA_LICENSE.md) · [**MIT code**](LICENSE)
 
 **When a new machine displaces workers, how much should society invest in the next invention and how much in retraining?** A public agency, private investor or partnership may ask an AI adviser what local communities value. A model update can change the advice even if residents’ views stay the same.
 
@@ -20,11 +22,24 @@
 
 ## Try a funding decision
 
-**In 3D** · Choose **Play story** in the English or Chinese [interactive experiment](space/README.md). Why might a better estimate of local values leave more workers without support? Rotate the campus and follow one fictional community from two advisers’ estimates to research hiring, joint projects and retraining. Pause the paths of the two groups. Try to preserve the updated growth rate while limiting each group’s long-run burden. Then change how you measure cooperation.
+[**Open the bilingual 3D experiment on Hugging Face**](https://huggingface.co/spaces/zlysunshine/EthosGPT) and choose **Start with Harbor**. You manage a community fund. Can you keep the faster pace of innovation without leaving a larger share of either group of workers in transition? The four scenes take 44 seconds at normal speed. Use **Next** for a self-paced tour.
 
-[![The EthosGPT experiment in Harbor. The three districts represent research hiring, joint research and worker assistance. Long-run outcomes compare technology growth and both groups of workers in transition.](assets/hero/space-preview.jpg)](space/README.md)
+| 1 · Split the fund | 2 · Follow the money |
+|:---:|:---:|
+| [![Earlier AI, Updated AI, a manual budget and Fit protections in Harbor](assets/hero/space-choices.gif)](https://huggingface.co/spaces/zlysunshine/EthosGPT) | [![Rotate Harbor to find hiring in mint, shared research in blue and worker assistance in gold](assets/hero/space-city.gif)](https://huggingface.co/spaces/zlysunshine/EthosGPT) |
 
-[Run the 3D experiment locally](REPRODUCIBILITY.md#run-the-3d-experiment) · [Space deployment status](https://github.com/EthosGPT/TAIG2026-replication/actions/workflows/space.yml)
+**How to read the previews.** Each animation loops independently. Click either to open the Space, or [view the still image](assets/hero/space-preview.jpg).
+
+1. **Compare advice.** Switch from **Earlier AI** to **Updated AI**. The residents’ six scores stay fixed. Only the adviser’s estimates change. Under the same funding rule, does more money go to worker assistance?
+2. **Take control.** Set **Innovation share** to 80% and **Hiring within innovation** to 75%. Hiring receives 60% of the whole fund, joint research 20% and worker assistance 20%. Drag to rotate. Tap a district or its label to see how spending affects hiring, research productivity or workers’ return to work.
+3. **Test a safeguard.** Select **Fit protections** in Harbor. Compare technology growth with Updated AI and each group’s long-run burden with Earlier AI. Open **Worker transitions** to see whether the groups face a temporary increase along the way.
+4. **Challenge the assumptions.** Follow the interactive [Figure 1](figures/previews/Print-1.svg) from six scores to efficiency and equity. Under **Cultural values**, reduce the weight on immigration attitudes to zero. Does using trust alone change your conclusion?
+
+**Why three communities?** In Harbor and Meadow the updated adviser gets closer to the mock survey, yet assistance falls in Harbor and rises in Meadow. In Summit the adviser gets less accurate while both groups’ burdens fall. The fictional cases illustrate how accuracy and decisions can diverge. They tell us nothing about how common each outcome is. The [paper’s 64-society comparison](#what-did-the-study-find) uses separate evidence.
+
+[Space guide and model assumptions](space/README.md) · [Run locally](REPRODUCIBILITY.md#run-the-3d-experiment) · [Deployment and live checks](https://github.com/EthosGPT/TAIG2026-replication/actions/workflows/space.yml)
+
+### Other ways to explore
 
 **In a browser** · Download [EthosGPT-Lab.html](EthosGPT-Lab.html) with **Download raw file** and open it locally. Select English or 中文. Start in Harbor, a fictional community. Compare the old and new advisers, then try **Fit** and **Gain**. Does the plan that best reflects the funder’s priorities also give the best outcomes for workers? The simulator makes no network requests.
 

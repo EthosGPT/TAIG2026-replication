@@ -43,28 +43,59 @@
 <main class="shell">
  <section class="intro">
   <h1 data-t="Whose values guide <em>technological change?</em>|谁的价值观在引导<em>技术变革？</em>"></h1>
-  <p data-t="When AI advice changes, can a community keep innovating without leaving more workers in transition?|当 AI 的建议改变，社区能否保持创新速度，同时避免更多劳动者陷入转型困境？"></p>
+  <p data-t="You manage a community fund. A new machine can raise output, but some workers will need retraining. How much would you invest in new technology and how much would you set aside to help workers? |你管理着一笔社区资金。新机器能提高产量，也会让一些劳动者需要重新培训。你会把多少钱投向创新，又会留下多少帮助劳动者转型？"></p>
  </section>
- <section class="lab" aria-label="EthosGPT">
+ <section class="welcome" aria-labelledby="pickLabel">
+  <div class="caseHead">
+   <h2 id="pickLabel" data-t="Choose a fictional community|选一个虚构社区"></h2>
+   <button id="compareCases" aria-haspopup="dialog" aria-controls="cases"><svg><use href="#book"/></svg><span data-t="Why these three?|为什么选这三个？"></span></button>
+  </div>
+  <p class="context" data-t="Compare two AI estimates of the same residents’ views. The examples use one funding rule at its default settings. None represents a real population.|比较两版 AI 如何理解同一群居民的看法。下列情形都使用同一套分配规则和默认权重，均不代表真实人群。"></p>
+  <div class="villages">
+   <button data-community="0">
+    <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="25"/><path d="M21 37l3-15h8l3 15m-9-15v-6h5v6m-8-6 5-4 6 4zm-3 2-7-3m7 6-8 2m24-5 7-3m-7 6 8 2M16 38q4-3 8 0t8 0 8 0m-22 5q4-3 8 0t8 0 5 0M24 28h8"/></svg>
+    <span><b data-t="Harbor|港湾"></b><span data-t="AI gets more accurate. Innovation speeds up, but more workers stay in transition.|AI 估得更准，创新加快，更多劳动者仍在转型。"></span></span>
+   </button>
+   <button data-community="1">
+    <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="25"/><path d="M10 33q11-6 33 7M16 41q13-9 30-10M28 35V23q-10 0-11-9 9 0 11 9 0-12 11-12-1 9-11 12m-7 8q-2-6-8-6m22 7q1-7 8-7"/></svg>
+    <span><b data-t="Meadow|草甸"></b><span data-t="AI also gets more accurate. Support rises, innovation slows and fewer workers stay in transition.|AI 也估得更准，援助增加，创新放缓，转型负担减轻。"></span></span>
+   </button>
+   <button data-community="2">
+    <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="25"/><path d="m10 38 12-19 7 10m-7 9 13-23 12 23zm-5-11 4 1 3-3m6-1 5 3 4-4"/><circle cx="18" cy="15" r="3"/></svg>
+    <span><b data-t="Summit|山巅"></b><span data-t="AI gets less accurate. Even so, more money goes to support and both groups’ burdens fall.|AI 估得更不准，援助却增加了，两组劳动者的转型负担都减轻了。"></span></span>
+   </button>
+  </div>
+  <div class="leadAction">
+   <button id="startTour"><svg><use href="#playIcon"/></svg><span></span></button>
+   <p id="caseBrief"></p>
+   <button id="freeMode" data-t="Try it myself ↓|我来分配 ↓"></button>
+  </div>
+ </section>
+ <section class="lab" id="lab" aria-label="EthosGPT">
   <div class="control">
-   <div class="horizontal top"><h2 data-t="Allocate the fund|分配资金"></h2><button id="reset" class="soft"><svg><use href="#resetIcon"/></svg><span data-t="Reset|重置"></span></button></div>
+   <div class="horizontal top"><h2 data-t="Two decisions, one fund|一笔资金，两项决策"></h2><button id="reset" class="soft"><svg><use href="#resetIcon"/></svg><span data-t="Reset|重置"></span></button></div>
    <div class="block">
-    <div class="horizontal"><span data-t="Choose a starting point|选择起点"></span><span id="mode"></span></div>
+    <div class="horizontal"><span data-t="Whose advice will you use?|根据谁的判断分配？"></span><span id="mode"></span></div>
     <div class="seg" role="group" aria-label="Plans">
-     <button data-plan="survey" data-t="Survey|调查"></button>
+     <button data-plan="survey" data-t="Survey|模拟调查"></button>
      <button data-plan="old" data-t="Earlier AI|旧版 AI"></button>
      <button data-plan="new" data-t="Updated AI|新版 AI"></button>
     </div>
    </div>
    <div class="sliderbox">
-    <label for="innov" class="horizontal"><span data-t="Innovation investment|创新投资"></span><strong id="inv"></strong></label>
+    <label for="innov" class="horizontal"><span data-t="1 · Innovation share (I)|1 · 创新投资占比（I）"></span><strong id="inv"></strong></label>
     <input type="range" id="innov" min="0" max="100" step=".1">
     <div class="horizontal muted"><span data-t="Worker assistance|转型援助"></span><span id="assist"></span></div>
    </div>
    <div class="sliderbox">
-    <label for="split" class="horizontal"><span data-t="Hiring share of innovation funds|创新资金中用于招聘补贴的比例"></span><strong id="hire"></strong></label>
+    <label for="split" class="horizontal"><span data-t="2 · Hiring within innovation (p)|2 · 创新资金中用于招聘的比例（p）"></span><strong id="hire"></strong></label>
     <input type="range" id="split" min="0" max="100" step=".1">
     <div class="horizontal muted"><span data-t="Joint research share|联合研究占比"></span><span id="joint"></span></div>
+   </div>
+   <div class="allocation">
+    <div class="horizontal"><b data-t="Your three spending shares|三项支出占总资金的比例"></b><small data-t="One fund|同一笔资金"></small></div>
+    <div id="shareBand" aria-hidden="true"></div>
+    <div id="shareRows"></div>
    </div>
    <div class="options">
     <button data-plan="fit"><svg><use href="#shield"/></svg><span data-t="Fit protections|约束方案 Fit"></span></button>
@@ -75,21 +106,23 @@
   <section class="stage">
    <div class="mapbar">
     <div class="choose"><svg><use href="#pin"/></svg><select id="site" aria-label="Community"></select><svg><use href="#down"/></svg></div>
-    <div class="fiction"><i></i><span data-t="Fictional community · fund shares|虚构社区 · 总资金占比"></span></div>
+    <button id="caseInfo" class="fiction" aria-haspopup="dialog"><svg><use href="#book"/></svg><span data-t="Compare communities|比较虚构社区"></span></button>
    </div>
    <div class="world">
     <canvas id="city" tabindex="0" aria-label="3D community"></canvas>
-    <div class="flag mint" id="label0"><i></i><span data-t="R&amp;D hiring|研发招聘"></span><b></b></div>
-    <div class="flag blue" id="label1"><i></i><span data-t="Joint research|联合研究"></span><b></b></div>
-    <div class="flag gold" id="label2"><i></i><span data-t="Worker assistance|转型援助"></span><b></b></div>
+    <button type="button" class="flag mint" id="label0" aria-pressed="false" aria-controls="caseLive"><i></i><span data-t="R&amp;D hiring|研发招聘"></span><b></b></button>
+    <button type="button" class="flag blue" id="label1" aria-pressed="false" aria-controls="caseLive"><i></i><span data-t="Joint research|联合研究"></span><b></b></button>
+    <button type="button" class="flag gold" id="label2" aria-pressed="false" aria-controls="caseLive"><i></i><span data-t="Worker assistance|转型援助"></span><b></b></button>
    </div>
    <div class="stagefoot"><button id="playStory" aria-expanded="false" aria-controls="story"><svg><use href="#playIcon"/></svg><span data-t="Play story|播放演示"></span></button>
-    <div class="rotate"><svg><use href="#spin"/></svg><span data-t="Drag to rotate|拖动旋转"></span></div>
+    <div class="rotate"><svg><use href="#spin"/></svg><span class="dragHint" data-t="Drag to rotate · |拖动旋转 · "></span><span data-t="Tap a district|点选园区"></span></div>
     <div><button class="square" id="home"><svg><use href="#resetIcon"/></svg></button><button class="square" id="motion"><svg><use id="motionIcon" href="#stopIcon"/></svg></button></div>
    </div>
+   <p id="caseLive"></p>
+   <a class="toMap" href="#modelMap" data-t="See how values shape creative destruction ↓|看价值观如何影响创造性毁灭 ↓"></a>
   </section>
  </section>
- <section class="story" id="story" hidden>
+ <section class="story" id="story" hidden tabindex="-1">
   <div>
    <h3 id="sceneTitle" aria-live="polite"></h3>
    <p id="sceneText"></p>
@@ -109,10 +142,11 @@
   </div>
  </section>
  <section class="metrics" aria-live="polite">
-   <div class="strip"><h2 data-t="Long-run outcomes|长期结果"></h2><small data-t="Changes vs. earlier AI in percentage points (pp)|变化以旧版 AI 为基准，单位为百分点"></small></div>
+   <div class="strip"><h2 data-t="Who gains and who is still in transition?|技术进步有多快，谁还在转型？"></h2><small data-t="Long run vs. earlier AI · percentage points (pp)|长期变化以旧版 AI 为基准，单位为百分点"></small></div>
    <div id="outcomes"></div>
  </section>
  <section class="brief"><svg><use href="#lamp"/></svg><p id="insight"></p></section>
+ <section id="modelMap"></section>
  <section class="evidence">
   <div class="strip"><h2 data-t="Trace the decision|追踪决策过程"></h2>
    <button id="export" class="soft"><svg><use href="#save"/></svg><span data-t="Export plans|导出方案"></span></button>
@@ -149,6 +183,17 @@
   <p><a href="https://github.com/EthosGPT/TAIG2026-replication/blob/main/MODEL.md" target="_blank" rel="noopener noreferrer" data-t="Economic model|经济模型"></a> &nbsp; · &nbsp; <a href="https://github.com/EthosGPT/TAIG2026-replication/blob/main/DATA_LICENSE.md" target="_blank" rel="noopener noreferrer" data-t="Data access|数据获取"></a> &nbsp; · &nbsp; <a href="https://huggingface.co/spaces/zlysunshine/EthosGPT" target="_blank" rel="noopener noreferrer">Hugging Face <svg class="out"><use href="#ext"/></svg></a></p>
  </footer>
 </main>
+<dialog id="cases" aria-labelledby="caseTitle">
+ <button class="square" id="exitCases" aria-label="Close">×</button>
+ <h2 id="caseTitle" data-t="Why compare three communities?|为什么比较这三个社区？"></h2>
+ <p data-t="We invented three sets of survey scores and AI predictions to separate two questions. Does AI describe people more accurately? Do funding decisions leave fewer workers struggling to adjust? The names have no geographic meaning.|我们构造了三组模拟调查分数和 AI 估计，用来分开检验两个问题。AI 是否更准确地描述居民的看法？按它的建议分配资金后，仍在转型的劳动者是否减少？地名不指代任何实际地区。"></p>
+ <h3 data-t="Earlier AI → Updated AI at the default settings|默认设置下，从旧版 AI 到新版 AI"></h3>
+ <div id="caseNumbers"></div>
+ <p data-t="Error is the mean absolute difference across six scores from 0 to 1. Aid is a share of the fund. Growth is log technology growth per model time unit. Each burden is the long-run share of a group still in transition.|误差是六项分数的平均绝对偏差，各项取值从 0 到 1。援助是占总资金的比例，增长是每单位模型时间的技术对数增长率。负担指长期仍处于转型中的劳动者占各组人数的比例。"></p>
+ <p data-t="The fund, economic assumptions and two worker groups stay the same. At the default setting, trust and views on immigration carry equal weight as a proxy for cooperation. Selecting another community restores the default.|资金总量、经济假设和两组劳动者的特征相同。默认用信任和移民态度各占一半来衡量协作意愿。更换社区会恢复默认设置。"></p>
+ <p data-t="The examples cannot tell us how common an outcome is. The paper compares response distributions across 64 societies. No survey records from the study enter the demo.|三个例子无法说明这些结果在现实中有多常见。论文比较了 64 个社会的回答分布，演示未使用论文中的真实调查记录。"></p>
+ <button id="backToFund" data-t="Return to my fund|返回资金分配"></button>
+</dialog>
 <dialog id="help"><button class="square" id="close" aria-label="Close">×</button><h2 data-t="Try the Harbor experiment|体验港湾实验"></h2>
  <ol id="walk"></ol><button id="begin" data-t="Start with Harbor|从港湾开始"></button>
 </dialog>

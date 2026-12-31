@@ -80,6 +80,11 @@ def main(file):
     if not __debug__ or os.environ.get("PYTHONOPTIMIZE"):
         raise ValueError("Run this check with Python assertions enabled.")
     result = json.loads(subprocess.check_output(["node", "-e", JS, str(file)], text=True))
+    verify_results(result)
+
+
+def verify_results(result):
+    """Compare results from Node or the live browser with the same Python reference."""
     assert tuple(result["items"]) == ITEMS
     plans = 0
     for case in result["cases"]:

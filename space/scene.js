@@ -8,6 +8,7 @@ const centers=[[-207,68],[6,-132],[207,76]];
 const canvas=document.getElementById('city'), view=canvas.parentNode;
 const back=document.createElement('canvas');
 let g,unit,scale,origin,yaw=0,pitch=.517,shares=[.47,.24,.29];
+let districtId=-1,flight;
 let busy=false,lights=[],routes=[],progress=[...shares],t=0,last=0,shown=true;
 let pause=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mix=(h,k)=>'#'+h.slice(1).match(/../g).map(x=>limit(Math.round(parseInt(x,16)*k),0,255).toString(16).padStart(2,'0')).join('');
@@ -235,6 +236,12 @@ function paint(){
  routes=[];lights=[];
  const radii=[114,94,106];
  const order=[0,1,2].sort((a,b)=>pt(centers[a])[1]-pt(centers[b])[1]);
+ // A tinted pool of light and a dotted rim mark the selected district.
+ if(districtId>=0){
+  const [x,z]=centers[districtId],c=colors[districtId];
+  glow(pt([x,z,25]),185,c,.29);
+  g.setLineDash([3,5]);plane(ring(x,z,-4,radii[districtId]+18,96),null,c+'cc',1.55);g.setLineDash([])
+ }
  order.forEach(i=>base(...centers[i],radii[i],i));
  [[1,0],[1,2],[0,2]].forEach(([a,b],i)=>bridge(centers[a],centers[b],radii[a],radii[b],colors[i]));
  order.forEach(i=>district(i));
@@ -286,28 +293,66 @@ function animate(now){
 }
 function schedule(){if(!busy){busy=true;requestAnimationFrame(paint)}}
 function play(){if(!frame)frame=requestAnimationFrame(animate)}
+// Reproject each district as the camera moves. Taps and key presses never change funding.
+function locate(e){
+ const b=canvas.getBoundingClientRect();
+ const dx=410+(e.clientX-b.left-b.width/2)/scale,dy=215+(e.clientY-b.top-b.height/2)/scale;
+ let best=1,found=-1;
+ centers.forEach(([x,z],i)=>{
+  const [cx,cy]=pt([x,z,[30,17,16][i]]);
+  const R=[116,96,108][i];
+  const d=((dx-cx)/R)**2+((dy-cy)/(q*R+[49,25,21][i]))**2;
+  if(d<best){best=d;found=i}
+ });
+ return found
+}
+function focusDistrict(i,instant=false){
+ cancelAnimationFrame(flight);
+ districtId=i;
+ const y0=yaw,p0=pitch,toYaw=[-.28,.16,.28][i]??0,toPitch=[.46,.61,.49][i]??.517;
+ const stamp=performance.now();
+ function camera(now){
+  const f=instant||pause||matchMedia('(prefers-reduced-motion: reduce)').matches?1:limit((now-stamp)/475,0,1);
+  const k=f*f*(3-2*f);
+  yaw=y0+(toYaw-y0)*k;pitch=p0+(toPitch-p0)*k;schedule();
+  if(f<1)flight=requestAnimationFrame(camera)
+ }
+ camera(stamp);
+ canvas.dispatchEvent(new CustomEvent('district',{detail:i}))
+}
+const pick=i=>focusDistrict(districtId===i?-1:i);
+centers.forEach((_,i)=>document.getElementById('label'+i).addEventListener('click',()=>pick(i)));
 let start;
 canvas.addEventListener('pointerdown',e=>{
  if(e.button!==0)return;
- start=[e.clientX,e.clientY,yaw,pitch];canvas.setPointerCapture(e.pointerId)
+ cancelAnimationFrame(flight);start=[e.clientX,e.clientY,yaw,pitch,e.pointerId];canvas.setPointerCapture(e.pointerId)
 });
 canvas.addEventListener('pointermove',e=>{
- if(!start||!canvas.hasPointerCapture(e.pointerId))return;
+ if(!start){canvas.style.cursor=locate(e)>=0?'pointer':'grab';return}
+ if(!canvas.hasPointerCapture(e.pointerId)||e.pointerId!==start[4])return;
+ if(!start[5]&&Math.hypot(e.clientX-start[0],e.clientY-start[1])<=4)return;
+ start[5]=true;canvas.style.cursor='grabbing';
  yaw=limit(start[2]+(e.clientX-start[0])*.004,-.53,.53);
  pitch=limit(start[3]+(e.clientY-start[1])*.002,.4,.62);schedule()
 });
-canvas.addEventListener('lostpointercapture',()=>{start=null});
+canvas.addEventListener('pointerup',e=>{
+ if(start&&start[4]===e.pointerId&&!start[5]){
+  const i=locate(e);
+  if(i!==-1)pick(i)
+ }
+});
+canvas.addEventListener('lostpointercapture',()=>{start=null;canvas.style.cursor='grab'});
 canvas.addEventListener('keydown',e=>{
  if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home'].includes(e.key)){
-  e.preventDefault();yaw=limit(yaw+({'ArrowLeft':-.1,'ArrowRight':.1}[e.key]||0),-.53,.53);
+  e.preventDefault();cancelAnimationFrame(flight);yaw=limit(yaw+({'ArrowLeft':-.1,'ArrowRight':.1}[e.key]||0),-.53,.53);
   pitch=limit(pitch+({ArrowUp:-.04,ArrowDown:.04}[e.key]||0),.4,.62);
-  if(e.key==='Home'){yaw=0;pitch=.517}schedule()
+  if(e.key==='Home')focusDistrict(-1,true);schedule()
  }
 });
 new ResizeObserver(schedule).observe(view);
 new IntersectionObserver(([e])=>{shown=e.isIntersecting;play()}).observe(view);
 document.addEventListener('visibilitychange',play);
-window.City={update(s){shares=s.slice();schedule()},home(){yaw=0;pitch=.517;schedule()},
+window.City={update(s){shares=s.slice();schedule()},home(){focusDistrict(-1,true)},
  toggle(){pause=!pause;play();return pause},get paused(){return pause}};
 schedule();play()
 })();

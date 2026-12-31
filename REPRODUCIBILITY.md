@@ -17,13 +17,13 @@ This command checks file integrity and the public data boundary, exercises a fic
 
 ## Run the 3D experiment
 
-Open [space/index.html](space/index.html) from a local checkout, keeping the files in [space/](space/README.md) together. You can also serve the application locally and visit [localhost](http://127.0.0.1:7860).
+Use the [public Space](https://huggingface.co/spaces/zlysunshine/EthosGPT) or open [space/index.html](space/index.html) from a local checkout, keeping the files in [space/](space/README.md) together. You can also serve the application locally and visit [localhost](http://127.0.0.1:7860).
 
 ```sh
 python -m http.server 7860 --bind 127.0.0.1 --directory space
 ```
 
-Select Harbor and play the four chapters. Hold residents’ survey scores fixed and change the adviser. The display compares average absolute differences across six synthetic scores. The empirical paper compares full response distributions. Fit protects long-run outcomes within the model. Scrubbing a transition path can reveal temporary increases. Changing the immigration weight changes the cooperation rule while preserving all six scores. An unavailable Fit indicates an uncertified solution.
+Select **Start with Harbor** to play the four chapters. See the [guided exercise](README.md#try-a-funding-decision) for the controls and the [Space card](space/README.md) for the three scenarios. Hold residents’ survey scores fixed and change the adviser. The display compares average absolute differences across six synthetic scores. The empirical paper compares full response distributions. Fit protects long-run outcomes within the model. Scrubbing a transition path can reveal temporary increases. Changing the immigration weight changes the cooperation rule while preserving all six scores. An unavailable Fit indicates an uncertified solution.
 
 With the Python requirements above and Node.js 22 or later, compare the [browser calculations](space/engine.js) with the [Python model](src/mechanism.py). Run the extra deployment checks locally without credentials. The optional browser test uses Playwright and Chromium.
 
@@ -37,7 +37,9 @@ python -m playwright install chromium
 python -B tests/check_space_ui.py
 ```
 
-The [publication workflow](.github/workflows/space.yml) runs when relevant files change on the main branch or a maintainer selects **Run workflow**. It checks the public file manifest, the computations and the seven static files before using the repository secret `HF_TOKEN` scoped to [zlysunshine/EthosGPT](https://huggingface.co/spaces/zlysunshine/EthosGPT). A skipped deploy job means the workflow did not publish an update. Only the static application is sent. The workflow checks the destination, reads back the file hashes and tests the served assets when the Space is public.
+To check a matching **published** version against your checkout, run `python -B tests/check_live_space.py` after installing Chromium as above. To test a local server instead, run `python -B tests/check_live_space.py http://127.0.0.1:7860/index.html`. The test checks asset identity, 56 plans, 201 frontier points and 19 time paths against Python, then exercises funding decisions, the six model panels, 3D controls, playback and the Chinese mobile layout. It requires no login.
+
+The [publication workflow](.github/workflows/space.yml) runs when relevant files change on the main branch or a maintainer selects **Run workflow**. It checks the public file manifest, the computations and the seven static files before using the repository secret `HF_TOKEN` scoped to [zlysunshine/EthosGPT](https://huggingface.co/spaces/zlysunshine/EthosGPT). A skipped deploy job means the workflow did not publish an update. Only the static application is sent. The workflow checks the destination, reads back the file hashes and tests the served assets when the Space is public. A separate Chromium job checks the deployed app without credentials.
 
 ## Reconstruct the study
 

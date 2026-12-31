@@ -13,6 +13,7 @@ import yaml
 
 SOURCE = "EthosGPT/TAIG2026-replication"
 TARGET = "zlysunshine/EthosGPT"
+PUBLIC_ORIGIN = "https://zlysunshine-ethosgpt.static.hf.space"
 FILES = {"README.md", "LICENSE", "index.html", "style.css", "engine.js", "scene.js", "app.js"}
 PREFIX = f"Deploy {SOURCE} at "
 ROOT = Path(__file__).resolve().parents[1]
@@ -93,16 +94,18 @@ def allow_update(api, revision, remote):
         check(b"Welcome to your static Space!" in Path(starter).read_bytes(), "Unrecognized starter app.")
 
 
-def public_smoke(host, data, revision):
-    """Use an anonymous request to the public app. Never forward Hub credentials."""
-    host = (host or "").removeprefix("https://").rstrip("/")
-    check(re.fullmatch(r"[a-zA-Z0-9-]+\.hf\.space", host), "Check the Space host.")
-    for name in ("", "engine.js", "app.js", "scene.js", "style.css"):
-        with urlopen(f"https://{host}/{name}?revision={revision}", timeout=10) as response:
+def public_smoke(data, revision):
+    """Read the verified Static Space URL anonymously, independently of Hub metadata."""
+    assets = ("engine.js", "app.js", "scene.js", "style.css")
+    for name in ("index.html", *assets):
+        url = f"{PUBLIC_ORIGIN}/{name}?revision={revision}"
+        with urlopen(url, timeout=10) as response:
+            if not response.geturl().startswith(PUBLIC_ORIGIN + "/"):
+                return False
             body = response.read(2_000_000)
         # Static Spaces may inject a platform header into the HTML.
-        if not name:
-            if b"engine.js" not in body or b"app.js" not in body:
+        if name == "index.html":
+            if any(asset.encode() not in body for asset in assets):
                 return False
         elif body != data[name]:
             return False
@@ -133,9 +136,12 @@ def publish(api, operation, data, source):
                 summary("Verified seven files. The Space is running privately. Anonymous access is pending.")
                 return
             try:
-                if public_smoke(state.host, data, revision):
-                    summary(f"[Open the running Space](https://huggingface.co/spaces/{TARGET}). "
+                if public_smoke(data, revision):
+                    summary(f"[Open the running Space]({PUBLIC_ORIGIN}/index.html). "
                             "Hub file checks and anonymous app asset checks passed.")
+                    if os.getenv("GITHUB_OUTPUT"):
+                        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+                            print("public_verified=true", file=out)
                     return
             except (URLError, TimeoutError):
                 pass

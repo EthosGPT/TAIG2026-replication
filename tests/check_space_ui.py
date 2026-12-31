@@ -62,7 +62,7 @@ def check(page, uri):
         page.click('#reset')
         assert page.locator('tr.active').get_attribute('data-row')=='new'
     page.click('#guide')
-    assert page.locator('dialog').is_visible()
+    assert page.locator('#help').is_visible()
     page.click('#begin')
     assert page.locator('#site').input_value()=='0'
     page.click('#motion')

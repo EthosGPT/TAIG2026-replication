@@ -6,6 +6,7 @@ on:
     paths:
       - 'space/**'
       - 'tests/check_engine.py'
+      - 'tests/check_live_space.py'
       - 'src/**'
       - 'requirements.txt'
       - 'EthosGPT-Lab.html'
@@ -58,6 +59,8 @@ jobs:
     if: needs.check.outputs.ready == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      public_verified: ${{ steps.publish.outputs.public_verified }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -70,7 +73,30 @@ jobs:
         run: |
           test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
       - name: Deploy the reviewed files and check the Space
+        id: publish
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           HF_HUB_DISABLE_TELEMETRY: '1'
         run: python -B scripts/deploy_space.py --deploy
+
+  live-browser:
+    needs: deploy
+    if: needs.deploy.result == 'success' && needs.deploy.outputs.public_verified == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Install the numerical reference and Chromium
+        run: |
+          python -m pip install -r requirements.txt 'playwright==1.56.0'
+          python -m playwright install --with-deps chromium
+      - name: Check public calculations, 3D interactions and animation without credentials
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: python -B -u tests/check_live_space.py
