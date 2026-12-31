@@ -82,7 +82,8 @@ jobs:
   live-browser:
     needs: deploy
     if: needs.deploy.result == 'success' && needs.deploy.outputs.public_verified == 'true'
-    runs-on: ubuntu-latest
+    # Match the pinned Playwright release to a supported Chromium environment.
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
