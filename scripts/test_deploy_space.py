@@ -37,6 +37,15 @@ class DeploymentTests(TestCase):
     def publish(self):
         app.publish(self.api, Obj, self.files, "f" * 40)
 
+    def test_space_card_description_length(self):
+        card = self.folder / "README.md"
+        text = card.read_text().replace("sdk: static", "sdk: static\nshort_description: " + "x" * 60)
+        card.write_text(text)
+        self.assertEqual(app.snapshot(self.folder)["README.md"], text.encode())
+        card.write_text(text.replace("x" * 60, "x" * 61))
+        with self.assertRaisesRegex(ValueError, "short_description"):
+            app.snapshot(self.folder)
+
     def test_rejects_extra_and_linked_files(self):
         extra = self.folder / "sample.csv"
         extra.touch()

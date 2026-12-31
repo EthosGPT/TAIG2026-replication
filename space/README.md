@@ -7,7 +7,7 @@ sdk: static
 app_file: index.html
 pinned: false
 license: mit
-short_description: Explore how AI advice can change innovation and worker support.
+short_description: How AI advice shapes innovation and worker support
 tags:
   - economics
   - simulation

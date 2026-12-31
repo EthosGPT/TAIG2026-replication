@@ -41,6 +41,9 @@ def snapshot(directory):
     check(card.startswith("---\n") and "\n---\n" in card, "Missing YAML card.")
     meta = yaml.safe_load(card.split("\n---\n", 1)[0][4:])
     check(meta.get("sdk") == "static" and meta.get("app_file") == "index.html", "Expected static index.html.")
+    description = meta.get("short_description", "")
+    check(isinstance(description, str) and len(description) <= 60,
+          "Space short_description must be a string of at most 60 characters.")
     check(not {"app_build_command", "models", "datasets", "preload_from_hub"}.intersection(meta),
           "Unexpected build, model or dataset configuration.")
     html = data["index.html"].decode()
