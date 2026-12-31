@@ -6,13 +6,14 @@
 [![View the 44-second tour guide and animated previews](assets/buttons/guide.svg)](#try-a-funding-decision)
 [![EthosGPT on arXiv, 2504.09861](assets/buttons/arxiv.svg)](https://arxiv.org/abs/2504.09861)
 [![Open the plot-by-plot notebook in Google Colab](assets/buttons/colab.svg)](https://colab.research.google.com/github/EthosGPT/TAIG2026-replication/blob/main/tutorial/EthosGPT-Plot-by-Plot.ipynb)
-[![Cite EthosGPT software](assets/buttons/cite.svg)](CITATION.cff)
+[![Zenodo software DOI for EthosGPT v1.0.0](https://zenodo.org/badge/DOI/10.5281/zenodo.25845352.svg)](https://doi.org/10.5281/zenodo.25845352)
 
 <picture>
   <source media="(max-width: 720px)" srcset="assets/hero/hero-mobile.svg">
   <img src="assets/hero/hero.svg" width="100%" alt="Public and private funders consult AI about local priorities. They weigh innovation investment against worker assistance. A model update reduced average prediction error in 41 of 64 societies. In 24 of those 41 simulations, innovation accelerated, both groups faced heavier transition burdens and the gap widened. Can funders keep the faster pace while protecting both groups?">
 </picture>
 
+[![Cite EthosGPT software](assets/buttons/cite.svg)](CITATION.cff)
 [![Explore the five figures and sources](assets/buttons/figures.svg)](figures/README.md)
 [![Reproduce the study](assets/buttons/reproduce.svg)](REPRODUCIBILITY.md)
 [![Inspect the results and evidence](assets/buttons/results.svg)](RESULTS.md)
@@ -27,7 +28,9 @@
 **The open framework** lets researchers and communities change the questions, the model, the funding rule or the protections workers receive. You can test which conclusions survive each change. The comparison of two AI releases provides one example.
 
 **Luyao Zhang** · Social Science Division and Digital Innovation Research Center, Duke Kunshan University  
-[How to cite](CITATION.cff) · [Research and asset credits](THIRD_PARTY.md) · [Mobile illustration](assets/hero/hero-mobile.svg)
+[Citation file](CITATION.cff) · [Research and asset credits](THIRD_PARTY.md) · [Mobile illustration](assets/hero/hero-mobile.svg)
+
+**Cite the software.** For the TAIG 2026 replication package, cite [EthosGPT v1.0.0](https://github.com/EthosGPT/TAIG2026-replication/releases/tag/v1.0.0) with the version DOI [10.5281/zenodo.25845352](https://doi.org/10.5281/zenodo.25845352). To reference the project across releases, use the [all-versions DOI 10.5281/zenodo.25845351](https://doi.org/10.5281/zenodo.25845351).
 
 ## Try a funding decision
 

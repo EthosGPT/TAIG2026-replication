@@ -21,6 +21,10 @@ tags:
 
 You manage a community fund. New machines can improve productivity while displacing workers. How much would you invest in innovation, and how much would you reserve for retraining? Ask two fictional AI advisers what residents value. The residents stay the same, but the advice can change. Explore in English or 中文.
 
+[![Zenodo software DOI for EthosGPT v1.0.0](https://zenodo.org/badge/DOI/10.5281/zenodo.25845352.svg)](https://doi.org/10.5281/zenodo.25845352)
+
+**Cite the software.** Luyao Zhang. *EthosGPT: Whose Values Guide Technological Change? Cultural Representation, Language-Model Updates, and Creative Destruction*. [Version 1.0.0](https://github.com/EthosGPT/TAIG2026-replication/releases/tag/v1.0.0). Zenodo. [10.5281/zenodo.25845352](https://doi.org/10.5281/zenodo.25845352) · [All versions](https://doi.org/10.5281/zenodo.25845351)
+
 ## Start with one question
 
 Select **Start with Harbor** for a 44-second tour at normal speed. Pause or use **Next** to move at your own pace. With reduced motion enabled, advance manually. Try to match the updated growth rate while keeping each group’s long-run burden at or below its earlier level.

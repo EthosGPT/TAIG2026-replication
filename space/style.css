@@ -369,3 +369,16 @@ button.flag{pointer-events:auto;min-height:28px;z-index:1}
 .rotate .dragHint{margin-right:-4px}
 @media(max-width:1050px){.dragHint{display:none}}
 @media(max-width:355px){.rotate svg{display:none}}
+
+/* Keep the archive citation local to the interface, without loading external images. */
+.doi-chip{display:inline-flex;align-items:center;gap:4px;border:1px solid #35605f;border-radius:7px;padding:4px 7px;font:600 12px/1.25 Arial,sans-serif;letter-spacing:0;background:#0d2c34}
+.brand .doi-chip svg{width:13px;height:13px}
+.citation,.citation>div:last-child{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px}
+.citation{justify-content:space-between;border-top:1px solid var(--line);margin-top:24px;padding-top:20px}
+.citation h2{font:700 19px/1.4 var(--serif)}
+.citation p,.doi-all{color:var(--hint);font-size:13px}
+.citation p{margin-top:3px}
+.doi-all{text-decoration:underline;text-underline-offset:3px}
+.doi-id{display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:14px;font-weight:600}
+.doi-id span{background:#15324d;color:var(--blue);font-size:12px;padding:4px 7px;border-radius:6px}
+@media(max-width:800px){.brand .doi-chip{display:none}}
