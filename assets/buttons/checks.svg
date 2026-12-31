@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="98" height="24" viewBox="0 0 98 24" role="img" aria-labelledby="title">
+  <title id="title">View live GitHub Actions checks for public examples</title>
+  <rect x=".5" y=".5" width="97" height="23" rx="5" fill="#0B263C" stroke="#41647B"/>
+  <g transform="translate(7 4) scale(.89)" color="#C5BBFF" stroke="#C5BBFF" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="7.5"/><path d="m5 9 2.7 2.7L13 6.4"/></g>
+  <text x="60" y="16.4" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#F4FAFF">CI checks</text>
+</svg>

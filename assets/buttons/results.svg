@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="84" height="24" viewBox="0 0 84 24" role="img" aria-labelledby="title">
+  <title id="title">Inspect the results and evidence</title>
+  <rect x=".5" y=".5" width="83" height="23" rx="5" fill="#0B263C" stroke="#41647B"/>
+  <g transform="translate(7 4) scale(.89)" color="#90C8FF" stroke="#90C8FF" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2v14h14M6 13V9m4 4V4m4 9V7"/></g>
+  <text x="53" y="16.4" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#F4FAFF">Results</text>
+</svg>

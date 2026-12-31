@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="90" height="24" viewBox="0 0 90 24" role="img" aria-labelledby="title">
+  <title id="title">Explore the five figures and sources</title>
+  <rect x=".5" y=".5" width="89" height="23" rx="5" fill="#0B263C" stroke="#41647B"/>
+  <g transform="translate(7 4) scale(.89)" color="#90C8FF" stroke="#90C8FF" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="1.5" width="15" height="15" rx="2"/><path d="M1.5 8h15M7 1.5v15m2-3 2-2 1.5 1L15 10"/></g>
+  <text x="56" y="16.4" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#F4FAFF">5 figures</text>
+</svg>

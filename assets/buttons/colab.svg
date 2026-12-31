@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="121" height="24" viewBox="0 0 121 24" role="img" aria-labelledby="title">
+  <title id="title">Open the plot-by-plot notebook in Google Colab</title>
+  <rect x=".5" y=".5" width="120" height="23" rx="5" fill="#0B263C" stroke="#41647B"/>
+  <g transform="translate(7 4) scale(.89)" color="#FFD183" stroke="#FFD183" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4 1 9l4 5m8-10 4 5-4 5m-2-12-4 14"/></g>
+  <text x="71.5" y="16.4" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#F4FAFF">Open in Colab</text>
+</svg>

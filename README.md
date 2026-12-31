@@ -2,14 +2,23 @@
 
 *Cultural Representation, Language-Model Updates, and Creative Destruction*
 
-[![Open EthosGPT in Hugging Face Spaces](https://huggingface.co/datasets/huggingface/badges/resolve/main/open-in-hf-spaces-md.svg)](https://huggingface.co/spaces/zlysunshine/EthosGPT) &nbsp; [**44-second tour and controls**](#try-a-funding-decision) · [Read the paper](https://arxiv.org/abs/2504.09861)
+[![Open EthosGPT in Hugging Face Spaces](https://huggingface.co/datasets/huggingface/badges/resolve/main/open-in-hf-spaces-md.svg)](https://huggingface.co/spaces/zlysunshine/EthosGPT)
+[![View the 44-second tour guide and animated previews](assets/buttons/guide.svg)](#try-a-funding-decision)
+[![EthosGPT on arXiv, 2504.09861](assets/buttons/arxiv.svg)](https://arxiv.org/abs/2504.09861)
+[![Open the plot-by-plot notebook in Google Colab](assets/buttons/colab.svg)](https://colab.research.google.com/github/EthosGPT/TAIG2026-replication/blob/main/tutorial/EthosGPT-Plot-by-Plot.ipynb)
+[![Cite EthosGPT software](assets/buttons/cite.svg)](CITATION.cff)
 
 <picture>
   <source media="(max-width: 720px)" srcset="assets/hero/hero-mobile.svg">
   <img src="assets/hero/hero.svg" width="100%" alt="Public and private funders consult AI about local priorities. They weigh innovation investment against worker assistance. A model update reduced average prediction error in 41 of 64 societies. In 24 of those 41 simulations, innovation accelerated, both groups faced heavier transition burdens and the gap widened. Can funders keep the faster pace while protecting both groups?">
 </picture>
 
-[**Launch the 3D experiment**](https://huggingface.co/spaces/zlysunshine/EthosGPT) · [**Open in Google Colab**](https://colab.research.google.com/github/EthosGPT/TAIG2026-replication/blob/main/tutorial/EthosGPT-Plot-by-Plot.ipynb) · [**Offline simulator**](https://raw.githubusercontent.com/EthosGPT/TAIG2026-replication/main/EthosGPT-Lab.html) · [**Five figures**](figures/README.md) · [**Reproduce the study**](REPRODUCIBILITY.md) · [**Data access**](DATA_LICENSE.md) · [**MIT code**](LICENSE)
+[![Explore the five figures and sources](assets/buttons/figures.svg)](figures/README.md)
+[![Reproduce the study](assets/buttons/reproduce.svg)](REPRODUCIBILITY.md)
+[![Inspect the results and evidence](assets/buttons/results.svg)](RESULTS.md)
+[![Read the data access and reuse terms](assets/buttons/data.svg)](DATA_LICENSE.md)
+[![MIT license for the code](assets/buttons/code.svg)](LICENSE)
+[![View live GitHub Actions checks for public examples](assets/buttons/checks.svg)](https://github.com/EthosGPT/TAIG2026-replication/actions/workflows/reproduction.yml)
 
 **When a new machine displaces workers, how much should society invest in the next invention and how much in retraining?** A public agency, private investor or partnership may ask an AI adviser what local communities value. A model update can change the advice even if residents’ views stay the same.
 
@@ -37,7 +46,7 @@
 
 **Why three communities?** In Harbor and Meadow the updated adviser gets closer to the mock survey, yet assistance falls in Harbor and rises in Meadow. In Summit the adviser gets less accurate while both groups’ burdens fall. The fictional cases illustrate how accuracy and decisions can diverge. They tell us nothing about how common each outcome is. The [paper’s 64-society comparison](#what-did-the-study-find) uses separate evidence.
 
-[Space guide and model assumptions](space/README.md) · [Run locally](REPRODUCIBILITY.md#run-the-3d-experiment) · [Deployment and live checks](https://github.com/EthosGPT/TAIG2026-replication/actions/workflows/space.yml)
+[Space guide and model assumptions](space/README.md) · [Run locally](REPRODUCIBILITY.md#run-the-3d-experiment) · [Offline simulator](https://raw.githubusercontent.com/EthosGPT/TAIG2026-replication/main/EthosGPT-Lab.html) · [Deployment and live checks](https://github.com/EthosGPT/TAIG2026-replication/actions/workflows/space.yml)
 
 ### Other ways to explore
 

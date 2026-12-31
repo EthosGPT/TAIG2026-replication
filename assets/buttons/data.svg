@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="24" viewBox="0 0 112 24" role="img" aria-labelledby="title">
+  <title id="title">Read the data access and reuse terms</title>
+  <rect x=".5" y=".5" width="111" height="23" rx="5" fill="#0B263C" stroke="#41647B"/>
+  <g transform="translate(7 4) scale(.89)" color="#FFD183" stroke="#FFD183" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="9" cy="4" rx="6.5" ry="2.5"/><path d="M2.5 4v10c0 3.4 13 3.4 13 0V4M2.5 9c0 3.4 13 3.4 13 0"/></g>
+  <text x="67" y="16.4" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#F4FAFF">Data access</text>
+</svg>
