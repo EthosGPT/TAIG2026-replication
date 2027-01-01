@@ -17,7 +17,7 @@ tags:
 
 # EthosGPT · Whose values guide technological change?
 
-[**Open the interactive experiment**](https://huggingface.co/spaces/zlysunshine/EthosGPT) · [Animated walkthrough](https://github.com/EthosGPT/TAIG2026-replication#try-a-funding-decision) · [Paper (arXiv v2)](https://arxiv.org/abs/2504.09861v2)
+[**Open the interactive experiment**](https://huggingface.co/spaces/zlysunshine/EthosGPT) · [Animated walkthrough](https://github.com/EthosGPT/TAIG2026-replication#try-a-funding-decision) · [Paper (arXiv v2, revised 31 December 2026)](https://arxiv.org/abs/2504.09861v2)
 
 You manage a community fund. New machines can improve productivity while displacing workers. How much would you invest in innovation, and how much would you reserve for retraining? Ask two fictional AI advisers what residents value. The residents stay the same, but the advice can change. Explore in English or 中文.
 
